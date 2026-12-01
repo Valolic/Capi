@@ -333,7 +333,7 @@ function demo(){S.grades=[["Maths",12,3,10.4,2,18],["Maths",14.5,2,11.1,5,19],["
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,ov=document.getElementById("ov");
   if(a==="close"){if(b.classList.contains("ov")&&e.target!==b)return;EDI=null;ov.innerHTML="";return}
-  if(a==="imp"){IMP.rows=null;IMP.err="";IMP.files=[];ov.innerHTML=impSheet();impInit().then(()=>{if(impOpen())impRender()});return}
+  if(a==="imp"){IMP.rows=null;IMP.err="";IMP.warn="";IMP.files=[];ov.innerHTML=impSheet();impInit().then(()=>{if(impOpen())impRender()});return}
   if(a==="impgo"){impGo();return}
   if(a==="impstop"){if(IMP.ctl)IMP.ctl.abort();return}
   if(a==="impback"){IMP.rows=null;IMP.err="";impRender();return}
@@ -499,7 +499,7 @@ function rew(){pack();const X=totalXP(),L=lvlInfo(X),B=badges(),e=curY(),Q=quest
 function delSheet(id){const e=S.years.find(x=>x.id===id);return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Supprimer une année"><h1 style="font-size:20px">Supprimer ${esc(e.label)} ?</h1><p>Les ${(e.grades||[]).length} notes de cette année, ses objectifs et son parcours seront effacés définitivement. Les XP et badges gagnés grâce à elles seront aussi retirés.</p><button class="btn" style="background:var(--bad)" data-a="ydel" data-v="${esc(id)}">Oui, supprimer</button><button class="btn alt" data-a="yrs">Annuler</button></div></div>`}
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.t==="rwtxt"){RW().txt=e.target.value.slice(0,60);S.rwOpen=true;save();render()}});
 const IMP={rows:null,files:[],busy:false,err:"",ready:false,sm:null,max:0,types:"",ctl:null};
-async function impInit(){if(IMP.ready)return;try{if(typeof claude!=="undefined"){IMP.sm=await claude.use("sample");if(IMP.sm){const l=await IMP.sm.limits().catch(()=>null);IMP.max=l&&l.images?l.images.maxCount:0;IMP.types=l&&l.images?l.images.mediaTypes.join(","):""}}}catch(e){IMP.sm=null}IMP.ready=true}
+async function impInit(){if(IMP.ready)return;try{if(typeof claude!=="undefined"){IMP.sm=await claude.use("sample");if(IMP.sm){const l=await IMP.sm.limits().catch(()=>null);IMP.max=l&&l.images?l.images.maxCount:0;IMP.types=l&&l.images?l.images.mediaTypes.join(","):""}}}catch(e){IMP.sm=null}if(!IMP.sm||!IMP.max){IMP.sm=null;IMP.ocr=true;IMP.max=10;IMP.types="image/*"}IMP.ready=true}
 const impOpen=()=>!!document.getElementById("ov").querySelector("[data-imp]");
 function impRender(){const ov=document.getElementById("ov"),o=ov.querySelector(".sheet"),t=o?o.scrollTop:0;ov.innerHTML=impSheet();const n=ov.querySelector(".sheet");if(n)n.scrollTop=t}
 function impCount(){const n=(IMP.rows||[]).filter(r=>r.on).length,b=document.getElementById("impb");if(b)b.textContent="Ajouter "+n+" note"+(n>1?"s":"")}
@@ -514,15 +514,38 @@ function impClean(a){const out=[],names=SUBJ();
     let subj=String(x.subj||"").trim();if(!names.includes(subj))subj=normSubj(subj);if(!subj)return;
     let coef=num(x.coef);if(coef==null||coef<=0)coef=1;
     const sem=[1,2,3].includes(+x.sem)&&+x.sem<=NP()?+x.sem:S.sem;let mn=sc(x.mn),mx=sc(x.mx);if(mn!=null&&mx!=null&&mn>mx){mn=null;mx=null}
-    out.push({on:true,subj,note,coef,cl:sc(x.cl),mn,mx,sem,date:dateKey(x.date)})});
+    out.push({on:true,subj,note,coef,cl:sc(x.cl),mn,mx,sem,date:dateKey(x.date),d:x.d||""})});
   if(out.length&&out.every(r=>r.date!=null))out.sort((p,q)=>p.date-q.date);
   out.forEach(r=>{r.dup=S.grades.some(g=>g.sem===r.sem&&g.subj===r.subj&&g.note===r.note&&g.coef===r.coef);if(r.dup)r.on=false});
   return out}
+
+const MOIS={janvier:1,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,aout:8,septembre:9,octobre:10,novembre:11,decembre:12};
+function parseDevoir(txt){const T=String(txt||"").replace(/\r/g,""),L=T.split("\n").map(x=>x.trim()).filter(Boolean),fold=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const di=L.findIndex(l=>/^note\s+du\s+\d/i.test(fold(l)));if(di<0)return null;
+  const dm=/(\d{1,2})\s+([a-zéèêû]+)\s+(\d{4})/i.exec(L[di]);let iso=null,mo=null;if(dm){mo=MOIS[fold(dm[2])];if(mo)iso=dm[3]+"-"+String(mo).padStart(2,"0")+"-"+String(+dm[1]).padStart(2,"0")}
+  let sj=di>0?L[di-1]:"";sj=sj.split(">")[0];for(let k=0;k<3;k++)sj=sj.replace(/\s+[vVlI|!]{1,2}\s*[|>›»]*\s*$/,"");sj=sj.replace(/^[^A-Za-zÀ-ÿ]+/,"").replace(/[\s|>›»]+$/,"").trim();
+  const N="([0-9]+(?:[.,][0-9]+)?)",g=(re)=>{const m=re.exec(fold(T));return m?num(m[1]):null};
+  const ne=new RegExp("note\\s*eleve\\s*:?\\s*"+N+"\\s*(?:/\\s*([0-9]+))?").exec(fold(T));if(!ne||!sj)return null;
+  const sur=ne[2]?+ne[2]:20;
+  return{subj:sj,note:num(ne[1]),sur,cl:g(new RegExp("moyenne\\s*classe\\s*:?\\s*"+N)),mx:g(new RegExp("plus\\s*haute\\s*:?\\s*"+N)),mn:g(new RegExp("plus\\s*basse\\s*:?\\s*"+N)),coef:g(new RegExp("coef\\w*\\s*:?\\s*"+N)),iso,mo}}
+function semFromMonth(mo){if(!mo)return null;if(NP()===3)return mo>=9&&mo<=11?1:(mo===12||mo<=3)?2:3;return mo>=9||mo===1?1:2}
+let OCRW=null;
+function loadScript(u){return new Promise((ok,ko)=>{if(window.Tesseract)return ok();const t=document.createElement("script");t.src=u;t.onload=ok;t.onerror=()=>ko(new Error("net"));document.head.appendChild(t)})}
+async function ocrWorker(){if(OCRW)return OCRW;await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");OCRW=await Tesseract.createWorker("fra",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra/4.0.0_best_int"});return OCRW}
+async function impGoOcr(){IMP.busy=true;IMP.err="";IMP.prog="Préparation de la lecture…";impRender();const out=[];let skipped=0;
+  try{const w=await ocrWorker();for(let i=0;i<IMP.files.length;i++){IMP.prog="Lecture de la capture "+(i+1)+" sur "+IMP.files.length+"…";impRender();
+      const r=await w.recognize(IMP.files[i]),d=parseDevoir(r.data.text);if(!d||d.note==null){skipped++;continue}
+      out.push({subj:d.subj,note:d.note,sur:d.sur,coef:d.coef,cl:d.cl,mn:d.mn,mx:d.mx,sem:semFromMonth(d.mo),date:null,d:d.iso})}
+    IMP.rows=impClean(out);
+    if(!IMP.rows.length){IMP.rows=null;IMP.err="Je n’ai trouvé aucune note. Ouvre le détail d’un devoir dans Pronote (écran « Détails du devoir ») et fais une capture de cet écran."}
+    else if(skipped)IMP.warn=skipped+" capture"+(skipped>1?"s":"")+" ignorée"+(skipped>1?"s":"")+" (pas un détail de devoir)."}
+  catch(e){IMP.rows=null;IMP.err="La lecture a échoué. Vérifie ta connexion (le premier import télécharge un petit module de lecture), puis réessaie."}
+  IMP.busy=false;IMP.prog="";if(impOpen())impRender()}
 const impPrompt=()=>`Tu lis une ou plusieurs captures d’écran de l’application Pronote (relevé de notes d’un élève français). Extrais CHAQUE note chiffrée de devoir visible.
 Réponds uniquement par un tableau JSON. Chaque élément : {"subj": nom de la matière, "note": nombre, "sur": barème (20 par défaut), "coef": coefficient ou null, "cl": moyenne de la classe pour CE devoir (pas la moyenne de la matière) ou null, "mn": note la plus basse de la classe ou null, "mx": note la plus haute de la classe ou null, "date": "JJ/MM" ou null, "sem": 1 ou 2 ou null}.
 Règles : nombres avec un point décimal. N’invente jamais une valeur absente de l’image : mets null. Ignore les absences, dispenses et notes non chiffrées (Abs, Disp, N.Not, Inapte, Non rendu), ainsi que les moyennes de matière ou générales. ${NP()===3?'"sem" vaut 1, 2 ou 3 pour Trimestre 1, 2 ou 3, sinon null.':'"sem" vaut 1 pour Semestre 1 ou Trimestre 1, 2 pour Semestre 2 ou Trimestre 3, sinon null.'} Pour la matière, utilise exactement l’un de ces noms s’il correspond : ${SUBJ().join(", ")} ; sinon le nom tel qu’affiché. N’écris aucun nom ni prénom. Si l’image n’est pas un relevé de notes lisible, réponds [].`;
 const impErr=c=>({not_granted:"Il faut autoriser Claude à lire tes captures pour utiliser l’import.",rate_limited:"Trop de demandes pour l’instant. Réessaie dans quelques minutes.",image_rejected:"Cette image ne peut pas être lue. Choisis une capture en JPEG, PNG ou WebP.",invalid_json:"Je n’ai pas réussi à lire cette capture. Essaie une capture plus nette.",session_expired:"Reconnecte-toi à Claude, puis recommence.",cancelled:""})[c]??"L’import a échoué. Réessaie, ou ajoute tes notes à la main.";
-async function impGo(){if(!IMP.sm||!IMP.files.length)return;IMP.busy=true;IMP.err="";IMP.ctl=new AbortController();impRender();
+async function impGo(){if(IMP.ocr&&IMP.files.length)return impGoOcr();if(!IMP.sm||!IMP.files.length)return;IMP.busy=true;IMP.err="";IMP.ctl=new AbortController();impRender();
   try{const raw=await IMP.sm.json(impPrompt(),{images:IMP.files,signal:IMP.ctl.signal,modelTier:"default"});
     const arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.notes)?raw.notes:[]);IMP.rows=impClean(arr);
     if(!IMP.rows.length){IMP.rows=null;IMP.err="Aucune note lisible sur cette capture. Essaie une capture plus nette, ou ajoute tes notes à la main."}
@@ -531,22 +554,22 @@ async function impGo(){if(!IMP.sm||!IMP.files.length)return;IMP.busy=true;IMP.er
 function impAdd(){const B0=snap(),rows=(IMP.rows||[]).filter(r=>r.on),err=document.getElementById("impe");
   if(!rows.length){err.textContent="Coche au moins une note à ajouter.";return}
   if(rows.some(r=>!String(r.subj||"").trim()||r.note==null||r.note<0||r.note>20||r.coef==null||r.coef<=0||(r.mn!=null&&r.mx!=null&&r.mn>r.mx))){err.textContent="Une ligne est incomplète : il faut une matière, une note entre 0 et 20 et un coefficient supérieur à 0, et la note la plus basse doit rester sous la plus haute.";return}
-  rows.forEach(r=>S.grades.push({subj:r.subj.trim(),note:r.note,coef:r.coef,cl:r.cl,mn:r.mn,mx:r.mx,sem:r.sem}));
+  rows.forEach(r=>S.grades.push({subj:r.subj.trim(),note:r.note,coef:r.coef,cl:r.cl,mn:r.mn,mx:r.mx,sem:r.sem,d:r.d||""}));
   IMP.rows=null;IMP.files=[];document.getElementById("ov").innerHTML="";save();render();toast(rows.length+" note"+(rows.length>1?"s":"")+" ajoutée"+(rows.length>1?"s":"")+" ");setTimeout(()=>celebrate(B0),1400)}
 function impSheet(){const r=IMP.rows;let h=`<div class="ov" data-a="close"><div class="sheet" data-imp="1" role="dialog" aria-label="Importer depuis Pronote"><h1 style="font-size:20px">Importer depuis Pronote</h1>`;
   if(!IMP.ready)return h+`<p class="mute">Chargement…</p></div></div>`;
-  if(!IMP.sm||!IMP.max)return h+`<p>L’import par capture n’est pas disponible ici.</p><p class="mute">Il faut ouvrir l’appli dans Claude, avec un compte connecté. Tu peux toujours ajouter tes notes à la main.</p><button class="btn alt" data-a="close">Fermer</button></div></div>`;
-  if(IMP.busy)return h+`<p>Claude lit ${IMP.files.length>1?"tes captures":"ta capture"}… cela peut prendre jusqu’à une minute.</p><button class="btn alt" data-a="impstop">Arrêter</button></div></div>`;
-  if(!r){h+=`<p class="mute">Dans Pronote, ouvre la page des notes et fais une capture d’écran où l’on voit la matière, la note, le coefficient et, si possible, la moyenne, la note la plus basse et la plus haute de la classe.${IMP.max>1?` Tu peux choisir jusqu’à ${IMP.max} captures.`:""}</p>
+  if(!IMP.ocr&&(!IMP.sm||!IMP.max))return h+`<p>L’import par capture n’est pas disponible ici.</p><button class="btn alt" data-a="close">Fermer</button></div></div>`;
+  if(IMP.busy)return h+`<p>${IMP.ocr?esc(IMP.prog||"Lecture…"):"Claude lit "+(IMP.files.length>1?"tes captures":"ta capture")+"… cela peut prendre jusqu’à une minute."}</p><button class="btn alt" data-a="impstop">Arrêter</button></div></div>`;
+  if(!r){h+=`<p class="mute">${IMP.ocr?"Dans Pronote, ouvre une note (écran « Détails du devoir ») et fais une capture d’écran. Une capture par note : tu peux en choisir plusieurs d’un coup.":"Dans Pronote, ouvre la page des notes et fais une capture d’écran où l’on voit la matière, la note, le coefficient et, si possible, la moyenne, la note la plus basse et la plus haute de la classe."+(IMP.max>1?` Tu peux choisir jusqu’à ${IMP.max} captures.`:"")}</p>
     <label for="impf" style="margin-top:10px">Tes captures d’écran</label><input id="impf" type="file" data-t="impfile" accept="${esc(IMP.types||"image/*")}" ${IMP.max>1?"multiple":""}>
     ${IMP.files.length?`<p class="mute" style="margin:8px 0 0">${IMP.files.map(x=>esc(x.name)).join(", ")}</p>`:""}${IMP.err?`<p class="bad" role="alert" style="margin:10px 0 0">${IMP.err}</p>`:""}
-    <p class="mute" style="font-size:13px">Les captures sont envoyées à Claude pour lire les notes, avec ton accord. L’appli ne les garde pas.</p>
+    <p class="mute" style="font-size:13px">${IMP.ocr?"Les captures sont lues sur ton appareil : elles ne sont ni envoyées ni gardées. Le premier import télécharge un petit module de lecture.":"Les captures sont envoyées à Claude pour lire les notes, avec ton accord. L’appli ne les garde pas."}</p>
     <button class="btn" data-a="impgo" ${IMP.files.length?"":"disabled"}>Lire les notes</button><button class="btn alt" data-a="close">Annuler</button></div></div>`;return h}
   const n=r.filter(x=>x.on).length;
-  h+=`<p class="mute">${r.length} note${r.length>1?"s":""} trouvée${r.length>1?"s":""}. <b>Vérifie chaque ligne</b> : la lecture peut se tromper, surtout sur les coefficients. Corrige ou décoche ce que tu ne veux pas ajouter.</p><datalist id="dl2">${SUBJ().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`;
+  h+=`<p class="mute">${r.length} note${r.length>1?"s":""} trouvée${r.length>1?"s":""}.${IMP.warn?" "+esc(IMP.warn):""} <b>Vérifie chaque ligne</b> : la lecture peut se tromper, surtout sur les coefficients. Corrige ou décoche ce que tu ne veux pas ajouter.</p><datalist id="dl2">${SUBJ().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`;
   h+=r.map((x,i)=>`<div class="card impr" style="padding:12px"><div class="sub"><label style="margin:0;display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-r="${i}" data-f="on" ${x.on?"checked":""} style="width:20px;height:20px">Ajouter</label>${x.dup?`<span class="mid" style="font-size:13px">déjà présente ?</span>`:""}<button class="x" data-a="impdel" data-v="${i}" aria-label="Retirer cette ligne">✕</button></div>
     <label for="r${i}s" style="margin-top:6px">Matière</label><input id="r${i}s" list="dl2" data-r="${i}" data-f="subj" value="${esc(x.subj)}">
-    <div class="g3" style="margin-top:8px"><div><span class="mute">Note /20</span><input inputmode="decimal" aria-label="Note sur 20" data-r="${i}" data-f="note" value="${nf(x.note)}"></div><div><span class="mute">Coeff.</span><input inputmode="decimal" aria-label="Coefficient" data-r="${i}" data-f="coef" value="${nf(x.coef)}"></div><div><span class="mute">Semestre</span><select aria-label="Semestre" data-r="${i}" data-f="sem">${PLIST().map(n=>`<option value="${n}" ${x.sem===n?"selected":""}>${PC()}${n}</option>`).join("")}</select></div></div>
+    <div class="g3" style="margin-top:8px"><div><span class="mute">Note /20</span><input inputmode="decimal" aria-label="Note sur 20" data-r="${i}" data-f="note" value="${nf(x.note)}"></div><div><span class="mute">Coeff.</span><input inputmode="decimal" aria-label="Coefficient" data-r="${i}" data-f="coef" value="${nf(x.coef)}"></div><div><span class="mute">${PW()[0].toUpperCase()+PW().slice(1)}</span><select aria-label="${PW()}" data-r="${i}" data-f="sem">${PLIST().map(n=>`<option value="${n}" ${x.sem===n?"selected":""}>${PC()}${n}</option>`).join("")}</select></div></div>
     <div class="g3" style="margin-top:8px"><div><span class="mute">Moy. classe</span><input inputmode="decimal" aria-label="Moyenne de la classe" data-r="${i}" data-f="cl" value="${nf(x.cl)}"></div><div><span class="mute">Plus basse</span><input inputmode="decimal" aria-label="Note la plus basse" data-r="${i}" data-f="mn" value="${nf(x.mn)}"></div><div><span class="mute">Plus haute</span><input inputmode="decimal" aria-label="Note la plus haute" data-r="${i}" data-f="mx" value="${nf(x.mx)}"></div></div></div>`).join("");
   return h+`<p id="impe" class="bad" role="alert" style="margin:10px 0 0;font-size:14px"></p><button class="btn" id="impb" data-a="impadd">Ajouter ${n} note${n>1?"s":""}</button><button class="btn alt" data-a="impback">Choisir d’autres captures</button><button class="btn alt" data-a="close">Annuler</button></div></div>`}
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
