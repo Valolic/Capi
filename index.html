@@ -516,7 +516,7 @@ function impClean(a){const out=[],names=SUBJ();
     const sem=[1,2,3].includes(+x.sem)&&+x.sem<=NP()?+x.sem:S.sem;let mn=sc(x.mn),mx=sc(x.mx);if(mn!=null&&mx!=null&&mn>mx){mn=null;mx=null}
     out.push({on:true,subj,note,coef,cl:sc(x.cl),mn,mx,sem,date:dateKey(x.date),d:x.d||""})});
   if(out.length&&out.every(r=>r.date!=null))out.sort((p,q)=>p.date-q.date);
-  out.forEach(r=>{r.dup=S.grades.some(g=>g.sem===r.sem&&g.subj===r.subj&&g.note===r.note&&g.coef===r.coef);if(r.dup)r.on=false});
+  out.forEach(r=>{r.dup=S.grades.some(g=>g.subj===r.subj&&g.note===r.note&&g.coef===r.coef&&(!g.d||!r.d||g.d===r.d));if(r.dup)r.on=false});
   return out}
 
 const MOIS={janvier:1,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,aout:8,septembre:9,octobre:10,novembre:11,decembre:12};
