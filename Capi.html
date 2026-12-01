@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capi</title>
+<meta name="theme-color" content="#0b7285">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2714%27 fill=%27%230b7285%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2714%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Cpath d=%27M32 16 27 27 16 32 21 21Z%27 fill=%27%23ffc531%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8fa;--card:#fff;--ink:#0c2a3f;--mute:#5a7284;--hero:#0b7285;--acc:#0b7285;--sun:#ffc531;--onsun:#3b2a00;--good:#0b8a63;--mid:#b86e00;--bad:#d6334a;--track:#e1edf1;--bd:#d9e6eb;--hg:linear-gradient(135deg,#0c3b52,#0b7285);--hb:#0b5e6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#07182a;--card:#0f2740;--ink:#e8f3f7;--mute:#8fa9ba;--hero:#0f8a9c;--acc:#5fd3df;--sun:#ffd04d;--good:#34d3a0;--mid:#ffb84d;--bad:#ff7a8c;--track:#17344f;--bd:#1c3a56;--hg:linear-gradient(135deg,#0d3a55,#0f6f80)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#07182a;--card:#0f2740;--ink:#e8f3f7;--mute:#8fa9ba;--hero:#0f8a9c;--acc:#5fd3df;--sun:#ffd04d;--good:#34d3a0;--mid:#ffb84d;--bad:#ff7a8c;--track:#17344f;--bd:#1c3a56;--hg:linear-gradient(135deg,#0d3a55,#0f6f80)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 30px 190px 16px}
+h1,h2,.big,.tile b,.wm b,.step span{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
+h1{font-size:25px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.15}h2{font-size:17px;font-weight:700;margin:26px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.mute{color:var(--mute);font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}.brand .seg{margin-left:auto}
+.wm b{display:block;font-size:21px;font-weight:800;line-height:1;letter-spacing:-.02em}.wm small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.greet{display:flex;align-items:center;gap:12px;margin:2px 0 16px}.greet p{margin:2px 0 0}
+.mascot{display:block;flex:none}.av{display:inline-block;width:1.4em;height:1.7em;vertical-align:middle}.av svg{width:100%;height:100%;display:block}
+.seg{display:inline-flex;background:var(--track);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--hero);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{background:var(--hg);color:#fff;border:0;display:flex;gap:14px;align-items:center}
+.hero p{margin:0 0 8px;font-size:15px}.hero b{font-size:17px}
+.step{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px}
+.step button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--hb);font:inherit;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+.step span{min-width:54px;text-align:center;font-weight:800}
+.mission{background:var(--card);color:var(--ink);box-shadow:inset 4px 0 0 var(--sun)}
+.mission b{display:block;font-size:17px;margin-bottom:4px}.mission p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.tile .e{display:block}.tile .e:empty{display:none}.tile b{display:block;font-size:22px;font-weight:800;line-height:1.2;margin-top:2px}
+.tile small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
+.good{color:var(--good)}.bad{color:var(--bad)}.mid{color:var(--mid)}
+.badges{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.badge{flex:none;width:92px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 6px;font-size:12px;line-height:1.3}
+.badge.off{opacity:.45}
+.medal{width:50px;height:50px;margin:2px auto 8px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#ffe07a,#f4a91f);color:#5a3a00;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 2px 6px rgba(244,169,31,.35)}
+.medal.off{background:var(--track);color:var(--mute);box-shadow:inset 0 0 0 3px var(--card)}
+.medal svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.medal b{font-size:20px!important;margin:0!important;line-height:1}
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sub b{font-size:17px}.big{font-size:28px;font-weight:800}
+.sub>b:last-child{white-space:nowrap;flex:none}
+.track{position:relative;height:10px;background:var(--track);border-radius:5px;margin:10px 0 4px}
+.fill{height:100%;border-radius:5px}.tick{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px}
+.hero .track{background:rgba(255,255,255,.22)!important}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;margin:0 6px 6px 0}
+.chip.on{background:var(--hero);border-color:var(--hero);color:#fff}
+.chip.n{font-weight:800}.chip em{font-style:normal;color:var(--mute);margin-left:2px}
+.plan{margin:10px 0 0;padding:10px 12px 10px 28px;background:var(--bg);border-radius:12px;font-size:14px}.plan li{margin:3px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.step.l{background:var(--track)}.step.l button{background:var(--hero);color:#fff;width:28px;height:28px;font-size:18px}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink)}
+input.note{font-size:32px;font-weight:800;text-align:center;font-family:"Bricolage Grotesque",Figtree,sans-serif}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px;background:var(--hero);color:#fff;cursor:pointer;width:100%;margin-top:16px;font-size:16px}
+.btn.alt{background:var(--track);color:var(--ink)}.btn[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mute);padding:8px 4px 6px;border-radius:14px;cursor:pointer}
+nav button svg{display:block;margin:0 auto 3px;width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--acc);background:var(--track)}
+.fab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:20px;border:0;background:var(--sun);color:var(--onsun);font-size:34px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(7,24,42,.28);line-height:1;z-index:4}
+.ov{position:fixed;inset:0;background:rgba(5,18,32,.6);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.chip.off{opacity:.45;text-decoration:line-through}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--hero);height:34px}
+.pv{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px}
+.empty{text-align:center;padding:26px 12px}.empty .mascot{margin:0 auto 6px}
+.x{border:0;background:none;color:var(--bad);font-size:16px;cursor:pointer;padding:0 0 0 4px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.conf span{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+details.card summary{cursor:pointer}details.card[open]>summary{margin-bottom:2px}
+.yr{padding:0;overflow:hidden}.yr .go{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:14px 16px 6px;cursor:pointer}.yr .rm{display:block;border:0;background:none;color:var(--bad);font:inherit;font-size:13px;padding:2px 16px 12px;cursor:pointer}
+select{width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink)}
+input[type=file]{padding:10px;font-size:14px}.impr input,.impr select{padding:9px 10px}
+input::placeholder{color:var(--mute);opacity:.5;font-weight:400}input.note::placeholder{opacity:.3;font-weight:400;font-size:24px}
+.srow{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px 8px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+#rail{position:fixed;right:0;top:44%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+#rail button{width:46px;height:46px;border-radius:16px 0 0 16px;border:1px solid var(--bd);border-right:0;background:var(--card);color:var(--acc);display:grid;place-items:center;cursor:pointer;padding:0 6px 0 0;box-shadow:0 2px 10px rgba(7,24,42,.14);transform:translateX(8px)}
+#rail button.on{background:var(--hero);color:#fff;border-color:var(--hero);transform:translateX(0)}
+#rail svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi{display:block;padding:18px}.kl{font-size:14px;font-weight:700;opacity:.85}
+.kn{display:flex;align-items:baseline;gap:6px;margin:4px 0 0;flex-wrap:wrap}.kn b{font:800 56px/1 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.03em}.kn span{font-size:20px;opacity:.7;font-weight:700}
+.kn em{font-style:normal;margin-left:auto;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}.kn em.ok{background:var(--sun);color:var(--onsun)}
+.gb{position:relative;height:14px;background:rgba(255,255,255,.2);border-radius:7px;margin:34px 0 4px}.gf{height:100%;background:var(--sun);border-radius:7px}
+.gt{position:absolute;top:-6px;width:3px;height:26px;background:#fff;border-radius:2px}.gl{position:absolute;top:-28px;transform:translateX(-50%);font-size:12.5px;font-weight:700;white-space:nowrap}
+.gs{display:flex;justify-content:space-between;font-size:11px;opacity:.65}
+.kf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:700}
+.kc{margin-top:10px;font-size:13px;opacity:.9}
+.sc{padding:16px 16px 6px}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sn{font-size:17px;font-weight:700}
+.sa{font:800 30px/1 "Bricolage Grotesque",Figtree,sans-serif}.sa small{font-size:14px;font-weight:700;color:var(--mute);margin-left:2px}
+.sb{height:12px;border-radius:6px;margin:12px 0 8px}.sb .fill{border-radius:6px}.sb .tick{top:-4px;height:20px}
+.sl{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute)}.sl b{margin-left:auto;font-size:14px}.sl span{display:inline-flex;align-items:center;gap:5px}.tk{display:inline-block;width:3px;height:13px;border-radius:2px}
+.tg2{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;padding:10px 0;background:none;border:0;border-top:1px solid var(--bd);font:inherit;font-size:14px;font-weight:700;color:var(--acc);cursor:pointer}
+.nl{margin-bottom:6px}.nh,.nr{display:grid;grid-template-columns:1fr 70px 30px;align-items:center;gap:6px}.nh{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px}
+.nr{padding:8px 0;border-top:1px solid var(--bd)}.nn{font:800 20px/1 "Bricolage Grotesque",Figtree,sans-serif}.nn small{font-size:12px;color:var(--mute);margin-left:2px;font-family:Figtree,sans-serif}.nn em{font:500 12px Figtree,sans-serif;color:var(--mute);margin-left:8px}.nc{font-weight:700;color:var(--mute)}
+.sc .plan{margin-top:6px}.sc .row{padding-bottom:12px}
+.strk{display:flex;align-items:center;gap:12px;padding:12px 14px}.sf{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--track);color:var(--mute)}.strk.on .sf{background:linear-gradient(150deg,#ffe07a,#f4a91f);color:#5a3a00}
+.sf svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.st{flex:1;min-width:0}.st b{display:block;font-size:15px}.st .mute{font-size:12.5px;line-height:1.3;display:block}
+.dts{display:flex;gap:4px;flex:none}.dt{width:9px;height:22px;border-radius:5px;display:block}.dt.up{background:var(--good)}.dt.dn{background:var(--bad);opacity:.55}
+.adv{padding:6px 16px 12px}.ad{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}.ad:last-of-type{border-bottom:0}
+.ad i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--track);color:var(--acc);font:800 13px/24px "Bricolage Grotesque",Figtree,sans-serif;text-align:center;font-style:normal}.ad p{margin:0;font-size:14.5px;line-height:1.45}
+.sl .og{gap:6px}.sl .step.l{padding:2px}.sl .step.l span{min-width:40px;font-size:14px;color:var(--ink)}.sl .step.l button{width:24px;height:24px;font-size:16px}
+.sl{gap:8px;white-space:nowrap}.sl .step.l span{min-width:34px}.sl .og{gap:5px}
+.rr{display:grid;grid-template-columns:1fr auto 18px auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:15px}.rr em{font-style:normal;font-size:12.5px;color:var(--mute);min-width:34px;text-align:right}.rep{padding:12px 16px}
+.rep .tg2{text-align:left}
+.gz{position:relative;height:40px;margin:10px 0 2px}.gz .half{position:absolute;left:50%;top:15px;width:1px;height:22px;background:var(--bd)}
+.gt0{position:absolute;left:0;right:0;top:20px;height:12px;border-radius:6px;background:var(--track);overflow:hidden}.gfl{height:100%;border-radius:6px}
+.mk{position:absolute;display:block}.mo{top:5px;height:30px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.mo::before{content:"";position:absolute;left:50%;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--ink);transform:translateX(-50%);border:2px solid var(--card);box-sizing:border-box}
+.mc{top:19px;width:15px;height:15px;margin-left:-7.5px;background:#ff7a59;transform:rotate(45deg);border:2.5px solid var(--card);border-radius:4px;box-sizing:border-box;z-index:1}
+.gb .mc{border-color:#0b5e6e}.gb{overflow:visible}
+.lo{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink)}.ld{display:inline-block;width:9px;height:9px;background:#ff7a59;transform:rotate(45deg);border-radius:2px;margin:0 2px}
+.gz2{position:relative;height:84px;margin:6px 0 4px}.gtr{position:absolute;left:0;right:0;top:30px;height:16px;border-radius:8px;background:var(--track);overflow:hidden}.gfl{height:100%;border-radius:8px}
+.gl1{position:absolute;top:20px;width:2.5px;height:36px;margin-left:-1.25px;background:var(--ink);border-radius:2px}
+.tg1,.tg2c{position:absolute;transform:translateX(-50%);height:22px;line-height:22px;padding:0 10px;border-radius:11px;font-size:12px;font-weight:700;white-space:nowrap}
+.tg1{top:0;background:var(--ink);color:var(--bg)}.tg2c{top:62px;background:#ff7a59;color:#2b0d00}
+.gd2{position:absolute;top:32px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#ff7a59;border:2.5px solid var(--card);box-sizing:content-box;margin-top:-1px;margin-left:-8.5px;z-index:1}
+.gl2{position:absolute;top:44px;width:2px;height:18px;margin-left:-1px;background:#ff7a59;border-radius:2px}
+.sl{justify-content:space-between}.sl .og{font-weight:700;color:var(--ink)}
+.hd{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ff7a59;border:2.5px solid #0b5e6e;box-sizing:content-box;margin:-8.5px 0 0 -8.5px}.hdl{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff7a59}
+:root{--gl:40%}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:60%}}:root[data-theme="dark"]{--gl:60%}
+nav{z-index:2}.step button,.step{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.gtr{background:linear-gradient(90deg,hsl(0 72% var(--gl)) 50%,hsl(65 72% var(--gl)) 65%,hsl(130 72% var(--gl)) 80%)}.gtr::before{content:"";position:absolute;inset:0;background:var(--card);opacity:.76;z-index:0}.gfl{position:relative;z-index:1}
+.sa em{display:block;font:600 11px/1.2 Figtree,sans-serif;color:var(--mute);text-align:right;margin-bottom:2px}
+.trend{padding:14px 12px 8px}.trend .sub{padding:0 4px}.trend p{padding:0 4px}
+.bxp{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--mute)}.bxp.on{color:var(--good)}
+.vd{background:var(--card);box-shadow:inset 4px 0 0 var(--acc)}.vd b:first-child{font-size:16px}.vd p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.kc2{padding:4px 16px}.kr{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}.kr:first-child{border-top:0}
+.kv{font:800 22px/1.1 "Bricolage Grotesque",Figtree,sans-serif}.kv small{font-size:13px;color:var(--mute);font-family:Figtree,sans-serif}.kt{font-size:14px;color:var(--mute);line-height:1.35}.kt b{color:var(--ink)}
+.hb{display:grid;grid-template-columns:78px 1fr 24px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}.hb .track{margin:0}.hb b{text-align:right}
+@media (max-width:400px){.wm small{display:none}}
+.au{max-width:420px;margin:0 auto;padding-top:6vh}.au-or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mute);font-size:13px}.au-or::before,.au-or::after{content:"";flex:1;height:1px;background:var(--bd)}
+.ck{display:flex;align-items:flex-start;gap:10px;font-weight:500;font-size:14px;margin:12px 0 0}.ck input{width:20px!important;height:20px!important;flex:none;padding:0;margin:1px 0 0;accent-color:var(--hero)}.ck.sh{justify-content:flex-start;text-align:left;font-size:13px;color:var(--mute);margin:8px 0 0}
+#au-err:empty{display:none}#au-err{margin:10px 0 0;font-size:14px;font-weight:600}
+.rcode{font:800 24px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;background:var(--bg);border:1px dashed var(--acc);border-radius:14px;padding:16px 8px;margin:14px 0 2px;user-select:all}
+.acc{display:flex;align-items:center;gap:12px}.avt{flex:none;width:46px;height:46px;border-radius:16px;background:var(--hg);color:#fff;display:grid;place-items:center;font:800 20px "Bricolage Grotesque",Figtree,sans-serif}
+nav button{font-size:12px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.ptags span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--bg2,var(--card));border:1px solid var(--bd);color:var(--mute)}.ptags b{color:var(--hero)}
+.ttip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);background:var(--ink);color:var(--card);font-size:12.5px;line-height:1.3;padding:6px 10px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3}.ttip b{display:block;font-size:13px}.tp{cursor:pointer}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button class="fab" id="fab" data-a="open" aria-label="Ajouter une note">+</button>
+<nav id="nav"></nav><div id="rail"></div>
+<div id="ov"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(n,d=1)=>n==null||isNaN(n)?"–":n.toFixed(d).replace(".",",");
+const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?null:x};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const sg=v=>(v>=0?"+":"−")+f(Math.abs(v));
+const S0=()=>({grades:[],goal:14,sg:{},sem:1,tab:"home",name:"",lvl:"",hide:{},sim:[],simS:"",simN:12,simC:1,fil:"",ser:"",spe:[],opts:[],years:[{id:"y1",label:schoolYear()}],yid:"y1"});
+let S=S0(),SESS=null;
+try{SESS=JSON.parse(localStorage.getItem("cap-session")||"null")}catch(e){}
+function DK(){return SESS&&SESS.id?"cap-moyenne:"+SESS.id:"cap-moyenne"}
+try{const r=localStorage.getItem(DK());if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{if(!SESS)return;pack();localStorage.setItem(DK(),JSON.stringify(S))}catch(e){}};
+const YD={grades:[],goal:14,sg:{},lvl:"",fil:"",ser:"",spe:[],opts:[],sim:[]};
+function schoolYear(){const d=new Date(),a=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;return a+"-"+(a+1)}
+function shiftY(l,d){const a=+l.slice(0,4)+d;return a+"-"+(a+1)}
+const curY=()=>S.years.find(x=>x.id===S.yid),curLabel=()=>(curY()||{}).label||"";
+function pack(){const e=curY();if(e)Object.keys(YD).forEach(k=>e[k]=S[k])}
+function switchYear(id){pack();const e=S.years.find(x=>x.id===id);if(!e)return;Object.keys(YD).forEach(k=>{S[k]=JSON.parse(JSON.stringify(e[k]!==undefined?e[k]:YD[k]))});S.yid=id}
+function addYear(d){pack();const c=curY(),label=shiftY(c.label,d);let e=S.years.find(x=>x.label===label);
+  if(!e){const i=LV.indexOf(c.lvl);e={id:"y"+Date.now(),label,lvl:i<0?"":LV[Math.max(0,Math.min(LV.length-1,i+d))],fil:c.fil||"",ser:c.ser||"",spe:[...(c.spe||[])],opts:[...(c.opts||[])],goal:c.goal||14,grades:[],sg:{},sim:[]};S.years.push(e);S.years.sort((a,b)=>a.label<b.label?-1:1)}
+  switchYear(e.id)}
+function yAvg(e,s){const m={};(e.grades||[]).filter(g=>g.sem===s).forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0};o.W+=g.coef;o.T+=g.note*g.coef});return mean(Object.values(m).map(o=>o.T/o.W))}
+if(!S.years||!S.years.length){S.years=[{id:"y1",label:schoolYear()}];S.yid="y1"}
+function yearsBody(){return `${S.years.map(e=>`<div class="card yr" style="border-color:${e.id===S.yid?"var(--hero)":"var(--bd)"}"><button class="go" data-a="ysw" data-v="${esc(e.id)}"><div class="sub"><b>${esc(e.label)}</b><span class="mute">${e.lvl?"Classe de "+esc(LN(e.lvl)):"Classe non choisie"}${e.id===S.yid?" · affichée":""}</span></div><div class="mute">${PLIST().map(n=>PC()+n+" : "+f(yAvg(e,n))).join(" · ")} · ${(e.grades||[]).length} notes</div></button>${S.years.length>1?`<button class="rm" data-a="yq" data-v="${esc(e.id)}">Supprimer cette année</button>`:""}</div>`).join("")}<button class="btn" data-a="ynew" data-v="1">Passer à l’année suivante</button><button class="btn alt" data-a="ynew" data-v="-1">Ajouter une année passée</button>`}
+function yearsSheet(){pack();return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Mes années"><h1 style="font-size:20px">Mes années scolaires</h1><p class="mute">Chaque année garde ses notes, ses objectifs et son parcours. Touche une année pour la consulter.</p>${yearsBody()}<button class="btn alt" data-a="close">Fermer</button></div></div>`}
+const LN=l=>l==="Tle"?"Terminale":(l||"");
+const LV=["6e","5e","4e","3e","2nde","1re","Tle"];
+const SPE=["Maths","Physique-chimie","SVT","NSI","Sciences de l’ingénieur","SES","HGGSP","HLP","LLCER","LCA","Arts","Biologie-écologie"];
+const O2G=["LV C","Latin","Grec","Arts","EPS (option)","Langue des signes"],O2T=["Management et gestion","Santé et social","Biotechnologies","Sciences et laboratoire","Sciences de l’ingénieur","Création et innovation techno"];
+const OPT1=["LV C","LCA Latin","LCA Grec","Arts","EPS (option)"],OPTT=["Maths expertes","Maths complémentaires","Droit et grands enjeux du monde"];
+const SER={STMG:{"1re":["Sciences de gestion et numérique","Management","Droit et économie"],Tle:["Management, sciences de gestion et numérique","Droit et économie"]},
+ST2S:{"1re":["Physique-chimie pour la santé","Biologie et physiopathologie humaines","Sciences et techniques sanitaires et sociales"],Tle:["Chimie, biologie et physiopathologie humaines","Sciences et techniques sanitaires et sociales"]},
+STI2D:{"1re":["Innovation technologique","Ingénierie et développement durable","Physique-chimie et maths"],Tle:["Ingénierie, innovation et développement durable","Physique-chimie et maths"]},
+STL:{"1re":["Physique-chimie et maths","Biochimie-biologie-biotechnologie","Enseignement spécifique de laboratoire"],Tle:["Physique-chimie et maths","Biochimie-biologie-biotechnologie","Enseignement spécifique de laboratoire"]},
+STD2A:{"1re":["Physique-chimie","Outils et langages numériques","Design et métiers d’art"],Tle:["Physique-chimie","Outils et langages numériques","Conception et création en design"]},
+STHR:{"1re":["Enseignement scientifique alimentation-environnement","Économie-gestion hôtelière","Sciences et technologies culinaires"],Tle:["Enseignement scientifique alimentation-environnement","Économie-gestion hôtelière","Sciences et technologies culinaires"]}};
+const SUBJ=()=>{const l=S.lvl;if(!["2nde","1re","Tle"].includes(l))return["Maths","Français","Histoire-géo","Anglais","Espagnol","SVT","Physique-chimie","Technologie","EPS","Arts plastiques","Musique"];
+  const lv=["Anglais","LV B"],fr=l==="Tle"?"Philosophie":"Français";let b;
+  if(l==="2nde")b=["Maths","Français","Histoire-géo",...lv,"Physique-chimie","SVT","SES","SNT","EPS","EMC"];
+  else if(S.fil==="tech")b=[fr,"Maths","Histoire-géo",...lv,"EPS","EMC",...(SER[S.ser]?SER[S.ser][l]:[])];
+  else b=[fr,"Histoire-géo",...lv,"Enseignement scientifique","EPS","EMC",...S.spe];
+  return [...new Set([...b,...S.opts])]};
+function parcours(){const l=S.lvl,max=l==="Tle"?2:3,ch=(on,a,v,t)=>`<button class="chip ${on?"on":""}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(t||v)}</button>`;
+  let h=`<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Mon parcours"><h1 style="font-size:20px">Mon parcours</h1><label>Ma classe</label><div>${LV.map(x=>ch(l===x,"plvl",x,LN(x))).join("")}</div><label>Découpage de l’année</label><div>${ch(NP()===2,"pper","2","2 semestres")}${ch(NP()===3,"pper","3","3 trimestres")}</div>`;
+  if(l==="2nde")h+=`<label>Enseignements optionnels <span class="mute">(facultatif)</span></label><p class="mute" style="margin:0 0 8px">Généraux</p><div>${O2G.map(x=>ch(S.opts.includes(x),"popt",x)).join("")}</div><p class="mute" style="margin:6px 0 8px">Technologiques</p><div>${O2T.map(x=>ch(S.opts.includes(x),"popt",x)).join("")}</div>`;
+  if(l==="1re"||l==="Tle"){h+=`<label>Ta voie</label><div>${ch(S.fil==="gen","pfil","gen","Générale")}${ch(S.fil==="tech","pfil","tech","Technologique")}</div>`;
+    if(S.fil==="gen"){const n=S.spe.length;h+=`<label>Tes spécialités <span class="${n>max?"bad":"mute"}">${n}/${max}</span></label>${n>max?`<p class="bad" style="margin:0 0 8px;font-size:14px">En ${LN(l)}, tu gardes ${max} spécialités : décoche celle que tu abandonnes.</p>`:""}<div>${SPE.map(x=>ch(S.spe.includes(x),"pspe",x)).join("")}</div><label>Options <span class="mute">(facultatif)</span></label><div>${(l==="Tle"?OPT1.concat(OPTT):OPT1).map(x=>ch(S.opts.includes(x),"popt",x)).join("")}</div>`}
+    else if(S.fil==="tech")h+=`<label>Ta série</label><div>${Object.keys(SER).map(x=>ch(S.ser===x,"pser",x)).join("")}</div>${SER[S.ser]?`<p class="mute" style="margin:0">Matières de spécialité : ${SER[S.ser][l].map(esc).join(", ")}.</p>`:""}<label>Options <span class="mute">(facultatif)</span></label><div>${OPT1.map(x=>ch(S.opts.includes(x),"popt",x)).join("")}</div>`}
+  return h+`<p class="mute" style="font-size:13px;margin-top:14px">Liste indicative : s’il manque une matière, tape son nom dans le champ libre quand tu ajoutes une note.</p><button class="btn" data-a="pdone">Valider</button></div></div>`}
+
+function stats(sem,extra){const m={};const GR=S.grades.concat(extra||[]);
+  GR.filter(g=>sem===0||g.sem===sem).forEach(g=>{const o=m[g.subj]=m[g.subj]||{subj:g.subj,W:0,T:0,cW:0,cT:0,gs:[],pos:[]};
+    o.W+=g.coef;o.T+=g.note*g.coef;o.gs.push(g);
+    if(g.cl!=null){o.cW+=g.coef;o.cT+=g.cl*g.coef}
+    if(g.mn!=null&&g.mx!=null&&g.mx>g.mn)o.pos.push((g.note-g.mn)/(g.mx-g.mn))});
+  return Object.values(m).map(o=>({...o,avg:o.T/o.W,cl:o.cW?o.cT/o.cW:null,goal:S.sg[o.subj]!=null?S.sg[o.subj]:S.goal}));}
+function series(sem){const acc={},out=[];
+  S.grades.filter(g=>sem===0||g.sem===sem).forEach(g=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=g.coef;o.T+=g.note*g.coef;out.push(mean(Object.values(acc).map(v=>v.T/v.W)))});return out}
+function plan(o){const T=o.goal,L=[],need=n=>(T*(o.W+n)-o.T)/n;
+  if(o.avg>=T)L.push(`Objectif atteint. Tu peux avoir ${f(Math.max(0,need(1)))}/20 au prochain contrôle (coef 1) sans repasser sous ${f(T)}.`);
+  else{const x=need(1);
+    if(x<=20)L.push(`Pour atteindre ${f(T)} : il te faut ${f(x)}/20 au prochain contrôle (coef 1).`);
+    else{const r=Math.min(18,Math.max(Math.ceil(T+2),Math.ceil(o.avg+3))),n=r>T?Math.ceil((T*o.W-o.T)/(r-T)):99;
+      L.push(n<=6?`Pour atteindre ${f(T)} : il te faut ${n} contrôles à ${r}/20 (coef 1) d’affilée.`:`${f(T)} est encore loin. Vise d’abord ${f(o.avg+1.5)} : c’est une étape plus réaliste.`)}}
+  if(o.cl!=null&&o.avg<o.cl)L.push(`Tu es ${f(o.cl-o.avg)} pt sous la classe : demande à ton prof où tu perds le plus de points.`);
+  const g=o.gs;if(g.length>1&&g[g.length-1].note<g[g.length-2].note-2)L.push(`Ta dernière note a baissé de ${f(g[g.length-2].note-g[g.length-1].note)} pts : relis ce contrôle pour trouver ton erreur.`);
+  return L}
+const col=o=>o.avg>=o.goal?"good":o.avg>=o.goal-2?"mid":"bad";
+
+function K(){const st=stats(CV()),gs=S.grades.filter(g=>CV()===0||g.sem===CV());if(!st.length)return null;
+  const notes=gs.map(g=>g.note),gen=mean(st.map(o=>o.avg)),cls=st.filter(o=>o.cl!=null),cl=mean(cls.map(o=>o.cl));
+  const sorted=[...st].sort((a,b)=>b.avg-a.avg),best=gs.reduce((a,b)=>b.note>a.note?b:a),worst=gs.reduce((a,b)=>b.note<a.note?b:a);
+  const tr=notes.length>=4?mean(notes.slice(-3))-mean(notes.slice(0,-3)):null;
+  const sd=Math.sqrt(mean(notes.map(n=>(n-mean(notes))**2)));
+  let streak=0;for(let i=gs.length-1;i>=0;i--){const g=gs[i],o=st.find(x=>x.subj===g.subj);if(g.note>=o.goal)streak++;else break}
+  const pos=mean(st.flatMap(o=>o.pos)),below=st.filter(o=>o.avg<o.goal).sort((a,b)=>(b.goal-b.avg)*b.W-(a.goal-a.avg)*a.W);
+  const up=st.filter(o=>o.avg>=o.goal).length,upCl=cls.filter(o=>o.avg>=o.cl).length;
+  const other=CV()===0?[]:stats(OP()),gOther=other.length?mean(other.map(o=>o.avg)):null;
+  const T={
+   goal:{e:"",l:"par rapport à ton objectif",v:`<span class="${gen>=S.goal?"good":"bad"}">${sg(gen-S.goal)}</span>`},
+   cls:{e:"",l:cl==null?"écart à la classe (ajoute les moyennes de classe)":"par rapport à la classe",v:cl==null?"–":`<span class="${gen>=cl?"good":"bad"}">${sg(gen-cl)}</span>`},
+   tr:{e:tr==null?"":tr>=0?"":"",l:"tendance sur tes 3 dernières notes",v:tr==null?"<span class='mute'>4 notes mini</span>":`<span class="${tr>=0?"good":"bad"}">${sg(tr)}</span>`},
+   st:{e:"",l:"notes d’affilée au-dessus de ton objectif",v:String(streak)},
+   up:{e:"",l:"matières au-dessus de l’objectif",v:`${up}/${st.length}`},
+   best:{e:"",l:`meilleure note (${esc(best.subj)})`,v:f(best.note)},
+   worst:{e:"",l:`note la plus basse (${esc(worst.subj)})`,v:f(worst.note)},
+   top:{e:"",l:"ta matière la plus forte",v:`${esc(sorted[0].subj)} <small>${f(sorted[0].avg)}</small>`},
+   low:{e:"",l:"ta matière à travailler",v:`${esc(sorted[sorted.length-1].subj)} <small>${f(sorted[sorted.length-1].avg)}</small>`},
+   reg:{e:"",l:"régularité de tes notes",v:sd<2.5?"Très stable":sd<4?"Assez stable":"En dents de scie"},
+   pos:{e:"",l:"placement entre la note la plus basse et la plus haute de la classe",v:pos==null?"<span class='mute'>infos manquantes</span>":f(pos*100,0)+" %"},
+   upc:{e:"",l:"matières où tu bats la classe",v:cls.length?`${upCl}/${cls.length}`:"–"},
+   gap:{e:"",l:"points à gagner au total pour tout mettre au vert",v:f(below.reduce((s,o)=>s+(o.goal-o.avg),0))},
+   sem:{e:"",l:`par rapport au ${PW()} ${OP()}`,v:gOther==null?"<span class='mute'>pas de données</span>":`<span class="${gen>=gOther?"good":"bad"}">${sg(gen-gOther)}</span>`}
+  };
+  const B=[{e:"",l:"Objectif atteint",on:gen>=S.goal},{e:"",l:"3 bonnes notes d’affilée",on:streak>=3},{e:"",l:"En progression",on:tr!=null&&tr>0.5},{e:"",l:"Une note ≥ 16",on:best.note>=16},{e:"",l:"Toutes matières ≥ 10",on:st.every(o=>o.avg>=10)},{e:"",l:"Au-dessus de la classe",on:cl!=null&&gen>cl}];
+  return {st,gen,T,B,below,sorted,notes}}
+const tiles=(k,keys)=>`<div class="tiles">${keys.map(x=>`<div class="tile"><span class="e">${k.T[x].e}</span><b>${k.T[x].v}</b><small>${k.T[x].l}</small></div>`).join("")}</div>`;
+function ring(v,g){const R=50,C=2*Math.PI*R,a=g/20*2*Math.PI-Math.PI/2;
+  return `<svg viewBox="0 0 120 120" width="128" height="128" role="img" aria-label="Moyenne ${f(v)} sur 20, objectif ${f(g)}"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--sun)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.min(v/20,1)*C} ${C}" transform="rotate(-90 60 60)"/><circle cx="${60+50*Math.cos(a)}" cy="${60+50*Math.sin(a)}" r="7" fill="#fff" stroke="#0b5e6e" stroke-width="3"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">${f(v)}</text></svg>`}
+const bar=o=>`<div class="track"><div class="fill" style="width:${Math.min(100,o.avg*5)}%;background:var(--${col(o)})"></div>${o.cl!=null?`<i class="tick" style="left:calc(${o.cl*5}% - 2px);background:var(--mute)"></i>`:""}<i class="tick" style="left:calc(${Math.min(100,o.goal*5)}% - 2px);background:var(--ink)"></i></div>`;
+const legend=`<div class="legend"><span><i style="background:var(--good)"></i>Toi</span><span><i style="background:var(--mute)"></i>Classe</span><span><i style="background:var(--ink)"></i>Objectif</span></div>`;
+const seg=()=>{const y=["home","subj","stat"].includes(S.tab),c=CV();return `<div class="seg" role="group" aria-label="Période">${PLIST().map(n=>`<button data-a="sem" data-v="${n}" class="${c===n?"on":""}" aria-label="${PW()} ${n}">${PC()}${n}</button>`).join("")}${y?`<button data-a="sem" data-v="0" class="${c===0?"on":""}" aria-label="Toute l’année en cours">Année</button>`:""}</div>`};
+
+function welcome(){return `<div class="card"><div class="empty" style="padding:4px 0 0">${mascot("cheer",84)}<b style="font-size:21px;font-family:'Bricolage Grotesque',Figtree,sans-serif">Bienvenue à bord !</b></div><p class="mute" style="text-align:center">Moi, c’est Capi. Dis-moi qui tu es, on prend le cap ensemble.</p><label for="w-n">Ton prénom</label><input id="w-n" placeholder="Léa" autocomplete="off" value="${esc(S.name||"")}"><label>Ta classe</label><div>${LV.map(l=>`<button class="chip" data-a="lvl" data-v="${l}">${LN(l)}</button>`).join("")}</div><button class="btn" data-a="start">C’est parti</button></div>`}
+const empty=()=>`<div class="card empty">${mascot("calm",84)}<b>Aucune note ${CV()===0?"cette année":"au "+PW()+" "+S.sem}</b><p class="mute">Ajoute ta première note avec le bouton +, ou essaie avec des notes d’exemple.</p><button class="btn" data-a="imp">Importer une capture Pronote</button><button class="btn alt" data-a="demo">Charger un exemple</button></div>`;
+
+function home(){const k=K();let h=`<div class="top"><div><h1>${tier()==="pro"?"Bonjour":"Salut"} ${esc(S.name||"toi")}${tier()==="junior"?" ":""}</h1><button class="chip" data-a="par" style="margin:4px 0 0">${S.lvl?"Classe de "+LN(S.lvl)+(S.fil==="gen"?" · Générale":S.fil==="tech"?" · Techno"+(S.ser?" "+S.ser:""):""):"Mon parcours"}</button><button class="chip" data-a="yrs" style="margin:4px 0 0 6px">${esc(curLabel())}</button></div>${seg()}</div>`;
+  if(!S.lvl)return h+welcome();
+  if(["1re","Tle"].includes(S.lvl)&&(!S.fil||(S.fil==="gen"&&S.spe.length!==(S.lvl==="Tle"?2:3))||(S.fil==="tech"&&!S.ser)))h+=`<div class="card mission"><b>Complète ton parcours</b>Choisis ta voie et tes spécialités pour retrouver tes matières.<button class="btn" data-a="par" >Choisir</button></div>`;
+  if(!k)return h+empty();
+  const m=k.below[0];
+  h+=`<div class="card hero">${ring(k.gen,S.goal)}<div><p>Ta moyenne générale<br><b>${k.gen>=S.goal?"Objectif atteint ":`Encore ${f(S.goal-k.gen)} pt à gagner`}</b></p><div class="step" role="group" aria-label="Objectif"><button data-a="goal" data-v="-0.1" aria-label="Baisser l’objectif">−</button><span>${f(S.goal)}</span><button data-a="goal" data-v="0.1" aria-label="Monter l’objectif">+</button></div><p style="margin:6px 0 0;font-size:12px;opacity:.85">ton objectif</p></div></div>`;
+  h+=m?`<div class="card mission"><b>Ta mission du moment : ${esc(m.subj)}</b>C’est la matière où tu peux gagner le plus de points.<p>${plan(m)[0]}</p></div>`:`<div class="card mission"><b>Tout est au vert !</b>Toutes tes matières atteignent l’objectif. Monte-le un peu pour te lancer un défi.</div>`;
+  h+=xpCard();
+  h+=missionsCard();
+  h+=`<h2>En un coup d’œil</h2>${tiles(k,["goal","cls","tr","st","up","best"])}<h2>Tes badges</h2><div class="badges">${k.B.map(b=>`<div class="badge ${b.on?"":"off"}"><i>${b.e}</i>${b.l}</div>`).join("")}</div>`;
+  return h}
+
+function curves(){const gs=S.grades.filter(g=>g.sem===S.sem),n=gs.length;if(n<2)return "";
+  const P=["#e5384f","#0f9d74","#d98100","#1e88e5","#c2189b","#7cb342","#8d6e63","#00acc1","#f4511e","#3949ab","#9c27b0","#546e7a"];
+  const acc={},ser={},gen=[];
+  gs.forEach((g,i)=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=g.coef;o.T+=g.note*g.coef;(ser[g.subj]=ser[g.subj]||[]).push([i,o.T/o.W]);gen.push([i,mean(Object.values(acc).map(v=>v.T/v.W))])});
+  const all={"Générale":gen,...ser},keys=Object.keys(all),C=k=>k==="Générale"?"var(--hero)":P[(keys.indexOf(k)-1)%P.length],vis=keys.filter(k=>!S.hide[k]);
+  const w=300,H=170,vals=vis.flatMap(k=>all[k].map(p=>p[1])).concat(S.goal),mn=Math.max(0,Math.floor(Math.min(...vals)-1)),mx=Math.min(20,Math.ceil(Math.max(...vals)+1)),X=i=>28+i*(w-38)/(n-1),Y=v=>H-12-(v-mn)/(mx-mn)*(H-24);
+  let svg=[mn,(mn+mx)/2,mx].map(t=>`<line x1="24" x2="${w}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--track)"/><text x="2" y="${Y(t)+3}" font-size="9" fill="var(--mute)">${f(t,0)}</text>`).join("");
+  svg+=`<line x1="24" x2="${w}" y1="${Y(S.goal)}" y2="${Y(S.goal)}" stroke="var(--ink)" stroke-dasharray="4 4"/>`;
+  vis.forEach(k=>{const c=C(k),p=all[k],gl=k==="Générale";svg+=`<polyline fill="none" stroke="${c}" stroke-width="${gl?4:2.2}" stroke-linejoin="round" stroke-linecap="round" points="${p.map(q=>X(q[0])+","+Y(q[1])).join(" ")}"/>`+p.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${gl?4.5:3}" fill="${gl?"var(--sun)":c}" stroke="${c}" stroke-width="2"/>`).join("")});
+  return `<h2>Courbes par matière</h2><div class="card"><p class="mute" style="margin:0 0 10px">Touche une matière pour l’afficher ou la masquer.</p><div>${keys.map(k=>`<button class="chip ${S.hide[k]?"off":""}" data-a="tg" data-v="${esc(k)}" aria-pressed="${!S.hide[k]}"><i class="sw" style="background:${C(k)}"></i>${esc(k)}</button>`).join("")}</div>${vis.length?`<svg viewBox="0 0 ${w} ${H}" width="100%" role="img" aria-label="Courbes de moyenne par matière">${svg}</svg>`:`<p class="mute">Aucune courbe affichée.</p>`}<div class="legend"><span>Chaque point = une note ajoutée</span><span>Pointillés : ton objectif</span></div></div>`}
+function stat(){const k=K();let h=`<div class="top"><h1>Tes stats</h1>${seg()}</div>`;if(!k)return h+empty();
+  h+=tiles(k,["goal","cls","tr","sem","st","up","upc","gap","top","low","best","worst","reg","pos"]);
+  h+=curves();
+  h+=`<h2>Matière par matière</h2><div class="card">${k.sorted.map(o=>`<div style="margin-bottom:14px"><div class="sub"><span>${esc(o.subj)}</span><b class="${col(o)}">${f(o.avg)}</b></div>${bar(o)}</div>`).join("")}${legend}</div>`;
+  return h}
+
+function subj(){const k=K();let h=`<div class="top"><h1>Tes matières</h1>${seg()}</div>`;if(!k)return h+empty();
+  k.sorted.slice().reverse().forEach(o=>{const g=o.gs,ar=g.length>1?(g[g.length-1].note>=mean(g.slice(0,-1).map(x=>x.note))?"":""):"";
+    h+=`<div class="card"><div class="sub"><b>${esc(o.subj)} ${ar}</b><span class="big ${col(o)}">${f(o.avg)}</span></div>${bar(o)}${legend}
+    <div class="row"><span class="mute">Objectif pour cette matière</span><div class="step l" role="group"><button data-a="sgoal" data-s="${esc(o.subj)}" data-v="-0.1" aria-label="Baisser">−</button><span>${f(o.goal)}</span><button data-a="sgoal" data-s="${esc(o.subj)}" data-v="0.1" aria-label="Monter">+</button></div></div>
+    <ul class="plan">${plan(o).map(t=>`<li>${t}</li>`).join("")}</ul>
+    <div style="margin-top:12px">${S.grades.map((x,i)=>({x,i})).filter(({x})=>x.sem===S.sem&&x.subj===o.subj).map(({x,i})=>`<span class="chip n">${f(x.note)}<em>${x.sur&&x.sur!==20?nf(x.raw)+"/"+x.sur+" · ":""}coef ${f(x.coef,x.coef%1?1:0)}</em><button class="x" data-a="del" data-v="${i}" aria-label="Supprimer cette note">✕</button></span>`).join("")}</div></div>`});
+  return h+`<p class="mute">Les analyses de bulletins et les pistes d’orientation arriveront bientôt.</p>`}
+
+function sheet(){return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Ajouter une note"><h1 style="font-size:20px">Nouvelle note</h1><label for="i-p" style="margin-top:0">Période</label><select id="i-p" aria-label="Période de la note">${PLIST().map(n=>`<option value="${n}" ${n===S.sem?"selected":""}>${PW()[0].toUpperCase()+PW().slice(1)} ${n}</option>`).join("")}</select>
+  <label>Quelle matière ?</label><div id="chips">${SUBJ().map(s=>`<button class="chip" data-a="pick" data-v="${esc(s)}">${esc(s)}</button>`).join("")}</div><input id="i-s" placeholder="Ou écris une autre matière" autocomplete="off">
+  <label for="i-n">Ta note</label><input id="i-n" class="note" inputmode="decimal" placeholder="14,5" data-i="cv"><label style="margin-top:10px">Sur combien ?</label><div id="bar">${[5,10,20,40].map(b=>`<button class="chip ${b===20?"on":""}" data-a="bar" data-v="${b}" aria-pressed="${b===20}">/${b}</button>`).join("")}<button class="chip" data-a="bar" data-v="x">Autre</button></div><input id="i-bc" data-i="bc" inputmode="decimal" placeholder="Ex. 30" aria-label="Autre barème" hidden style="margin-top:6px"><input id="i-b" type="hidden" value="20"><p id="cv" class="mute" style="margin:8px 0 0;min-height:1.4em" aria-live="polite"></p>
+  <label>Coefficient</label><div id="cf">${[1,2,3,4].map(c=>`<button class="chip ${c===1?"on":""}" data-a="coef" data-v="${c}">${c}</button>`).join("")}</div><input id="i-c" type="hidden" value="1">
+  <label>Infos de la classe <span class="mute">(facultatif, même barème que ta note)</span></label>
+  <div class="g3"><div><span class="mute">Moyenne</span><input id="i-cl" inputmode="decimal" placeholder="11,2"></div><div><span class="mute">Plus basse</span><input id="i-mn" inputmode="decimal" placeholder="4"></div><div><span class="mute">Plus haute</span><input id="i-mx" inputmode="decimal" placeholder="18"></div></div>
+  <p id="err" class="bad" style="margin:10px 0 0;font-size:14px" role="alert"></p>
+  <button class="btn" data-a="add">Ajouter la note</button><button class="btn alt" data-a="imp">Importer une capture Pronote</button><button class="btn alt" data-a="close">Annuler</button></div></div>`}
+
+function selS(){return S.simS||(stats(S.sem)[0]||{}).subj||SUBJ()[0]}
+function pv(){const sel=selS(),a=stats(S.sem),b=stats(S.sem,[{subj:sel,note:S.simN,coef:S.simC,sem:S.sem}]),pa=a.find(o=>o.subj===sel),pb=b.find(o=>o.subj===sel),g0=a.length?mean(a.map(o=>o.avg)):null,g1=mean(b.map(o=>o.avg));
+  return `Avec ${f(S.simN)} en <b>${esc(sel)}</b> : ${pa?f(pa.avg):"nouvelle matière"} → <b>${f(pb.avg)}</b><br>Moyenne générale : ${g0==null?"–":f(g0)} → <b>${f(g1)}</b>`}
+function sim(){const sims=S.sim.filter(x=>x.sem===S.sem),cur=stats(S.sem),aft=stats(S.sem,sims),sel=selS(),subs=[...new Set([...cur.map(o=>o.subj),...SUBJ()])];
+  let h=`<div class="top"><div><h1>Simulateur </h1><span class="mute">Teste des notes, rien n’est enregistré.</span></div>${seg()}</div>`;
+  h+=`<div class="card"><label style="margin-top:0">Dans quelle matière ?</label><div>${subs.map(s=>`<button class="chip ${sel===s?"on":""}" data-a="ss" data-v="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <label for="sl">Et si tu avais : <span id="sv" class="big" style="font-size:26px">${f(S.simN)}</span> /20</label><input id="sl" type="range" min="0" max="20" step="0.5" value="${S.simN}" data-i="sl">
+  <label>Coefficient</label><div>${[1,2,3,4].map(c=>`<button class="chip ${S.simC===c?"on":""}" data-a="sc" data-v="${c}">${c}</button>`).join("")}</div>
+  <div class="pv" id="pv">${pv()}</div><button class="btn" data-a="sadd">Ajouter à ma simulation</button></div>`;
+  if(!sims.length)return h+`<div class="card empty">${mascot("calm",72)}<b>Ta simulation est vide</b><p class="mute">Ajoute plusieurs notes imaginaires pour voir l’effet cumulé sur ta moyenne.</p></div>`;
+  const g0=cur.length?mean(cur.map(o=>o.avg)):null,g1=mean(aft.map(o=>o.avg)),aff=[...new Set(sims.map(x=>x.subj))];
+  h+=`<div class="card hero" style="display:block;text-align:center"><p style="margin:0">Ta moyenne générale simulée</p><div style="font-size:34px;font-weight:800">${g0==null?"":f(g0)+" → "}${f(g1)}</div><p style="margin:4px 0 0"><b>${g1>=S.goal?"Objectif "+f(S.goal)+" atteint ":"Il manquerait encore "+f(S.goal-g1)+" pt pour "+f(S.goal)}</b></p></div>`;
+  h+=`<div class="card"><b>Effet par matière</b>${aff.map(s=>{const a=cur.find(o=>o.subj===s),b=aft.find(o=>o.subj===s),d=a?b.avg-a.avg:null;return `<div class="sub" style="margin:8px 0"><span>${esc(s)}</span><span>${a?f(a.avg):"nouvelle"} → <b class="${b.avg>=b.goal?"good":"mid"}">${f(b.avg)}</b> ${d==null?"":`<span class="${d>=0?"good":"bad"}">(${sg(d)})</span>`}</span></div>`}).join("")}</div>`;
+  h+=`<div class="card"><b>Notes simulées</b><div style="margin-top:10px">${S.sim.map((x,i)=>({x,i})).filter(({x})=>x.sem===S.sem).map(({x,i})=>`<span class="chip n">${esc(x.subj)} ${f(x.note)}<em>coef ${x.coef}</em><button class="x" data-a="sdel" data-v="${i}" aria-label="Retirer cette note simulée">✕</button></span>`).join("")}</div><button class="btn" data-a="ssave">Elles sont réelles : les enregistrer</button><button class="btn alt" data-a="sclr">Tout effacer</button></div>`;
+  return h}
+function render(){if(!SESS){authRender();return}const de=document.documentElement;{const fb=document.getElementById("fab");if(fb)fb.style.display=S.tab==="reg"?"none":""}if(de&&de.dataset)de.dataset.style=tier();const rl=document.getElementById("rail");if(rl)rl.innerHTML=railHtml();
+  document.getElementById("nav").innerHTML=[["home","Accueil"],["subj","Moyennes"],["rew","Missions"],["stat","Stats"],["reg","Réglages"]].map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${NAVI[k]}</svg>${l}</button>`).join("");
+  document.getElementById("app").innerHTML=pagePre()+(S.tab==="home"?home():S.tab==="stat"?stat():S.tab==="sim"?sim():S.tab==="rew"?rew():S.tab==="bdg"?bdgPage():S.tab==="rwd"?rwdPage():S.tab==="reg"?regPage():S.tab==="set"?setPage():S.tab==="xp"?xpPage():S.tab==="cv"?cvPage():S.tab==="mst"?mstPage():subj())}
+function toast(t){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function demo(){S.grades=[["Maths",12,3,10.4,2,18],["Maths",14.5,2,11.1,5,19],["Maths",9,1,9.8,3,17],["Français",11,3,11.6,6,17],["Français",13,2,12,7,18],["Anglais",15,2,12.8,8,19],["Anglais",16.5,1,13.1,7,20],["SVT",10,2,10.9,4,17],["SVT",8.5,2,10.2,3,18],["Histoire-géo",12.5,2,11.4,5,17],["Physique-chimie",13,2,10.7,4,18],["EPS",15,1,13.5,9,19]].map(([subj,note,coef,cl,mn,mx])=>({subj,note,coef,cl,mn,mx,sem:1}));S.sem=1;save();render()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,ov=document.getElementById("ov");
+  if(a==="close"){if(b.classList.contains("ov")&&e.target!==b)return;ov.innerHTML="";return}
+  if(a==="imp"){IMP.rows=null;IMP.err="";IMP.files=[];ov.innerHTML=impSheet();impInit().then(()=>{if(impOpen())impRender()});return}
+  if(a==="impgo"){impGo();return}
+  if(a==="impstop"){if(IMP.ctl)IMP.ctl.abort();return}
+  if(a==="impback"){IMP.rows=null;IMP.err="";impRender();return}
+  if(a==="impdel"){IMP.rows.splice(+v,1);impRender();return}
+  if(a==="impadd"){impAdd();return}
+  if(a==="pg"){if(!PILL.includes(S.tab))S.prev=S.tab;S.tab=S.tab===v?(S.prev||"home"):v;render();window.scrollTo(0,0);return}
+  if(a==="back"){S.tab=S.prev||"home";render();window.scrollTo(0,0);return}
+  if(a==="set"){ov.innerHTML=settingsSheet();return}
+  if(a==="tsub"){S.openSub=S.openSub===v?"":v;render();return}
+  if(a==="macc"||a==="mskip"||a==="mrest"){pack();const e=curY();S.ms=S.ms||{};
+    if(a==="mrest"){Object.keys(S.ms).forEach(k=>{if(k.startsWith(e.id+"|"+S.sem+"|")&&S.ms[k].s==="skip")delete S.ms[k]});save();render();return}
+    const k=msKey(e,S.sem,v);
+    if(a==="macc"){const d=semData(e,S.sem);if(missions(e,S.sem).filter(m=>m.acc&&!m.done).length>=3){toast("3 missions en cours maximum : termine-en une d’abord");return}
+      const P=v.split(":"),sj=P.slice(1).join(":"),x=d.subs.find(y=>y.s===sj),st={s:"acc"};
+      if(P[0]==="nx")st.n=d.gs.filter(g=>g.subj===sj).length;if(P[0]==="gn"&&x)st.v=x.avg;if(P[0]==="gp")st.v=d.gen;
+      S.ms[k]=st;toast("Mission relevée ")}
+    else S.ms[k]={s:"skip"};
+    save();render();return}
+  if(a==="yq"){ov.innerHTML=delSheet(v);return}
+  if(a==="ydel"){S.years=S.years.filter(x=>x.id!==v);if(S.yid===v)switchYear(S.years[S.years.length-1].id);save();ov.innerHTML=S.tab==="reg"?"":yearsSheet();render();toast("Année supprimée");return}
+  if(a==="rwt"){S.rwOpen=true;const R=RW();R.t=v;R.v=v==="gen"?14:5;save();render();return}
+  if(a==="rwv"){S.rwOpen=true;const R=RW(),lo=R.t==="gen"?5:2,hi=R.t==="gen"?20:10;R.v=Math.min(hi,Math.max(lo,R.v+ +v));save();render();return}
+  if(a==="yrs"){ov.innerHTML=yearsSheet();return}
+  if(a==="ysw"){switchYear(v);save();ov.innerHTML="";render();toast("Année "+curLabel());return}
+  if(a==="ynew"){addYear(+v);save();ov.innerHTML=parcours();render();return}
+  if(a==="par"){ov.innerHTML=parcours();return}
+  if(a==="pper"){S.per=+v===3?3:2;if(S.sem>S.per)S.sem=S.per;save();ov.innerHTML=parcours();render();return}
+  if(a==="pdone"){ov.innerHTML="";save();render();return}
+  if(["plvl","pfil","pspe","popt","pser"].includes(a)){
+    if(a==="plvl")S.lvl=v;
+    else if(a==="pfil"){if(S.fil!==v){S.fil=v;S.spe=[];S.ser=""}}
+    else if(a==="pser")S.ser=v;
+    else{const k=a==="pspe"?"spe":"opts",i=S[k].indexOf(v);
+      if(i>=0)S[k].splice(i,1);else if(k==="spe"&&S.spe.length>=(S.lvl==="Tle"?2:3)){toast("Maximum atteint : décoche une spécialité d’abord");return}else S[k].push(v)}
+    save();ov.innerHTML=parcours();render();return}
+  if(a==="open"){ov.innerHTML=sheet();return}
+  if(a==="pick"){document.getElementById("i-s").value=v;b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));return}
+  if(a==="bar"){const hb=document.getElementById("i-b"),bc=document.getElementById("i-bc");b.parentNode.querySelectorAll(".chip").forEach(c=>{c.classList.toggle("on",c===b);c.setAttribute("aria-pressed",c===b)});if(v==="x"){bc.hidden=false;bc.focus();hb.value=bc.value||""}else{bc.hidden=true;hb.value=v}cvUpd();return}
+  if(a==="coef"){document.getElementById("i-c").value=v;b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));return}
+  if(a==="lvl"){S.lvl=v;b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));return}
+  if(a==="start"){S.name=document.getElementById("w-n").value.trim();if(!S.lvl)S.lvl="3e";save();render();if(["2nde","1re","Tle"].includes(S.lvl))ov.innerHTML=parcours();return}
+  if(a==="demo"){return demo()}
+  if(a==="ss")S.simS=v;else if(a==="sc")S.simC=+v;else if(a==="sadd")S.sim.push({subj:selS(),note:S.simN,coef:S.simC,sem:S.sem});else if(a==="sdel")S.sim.splice(+v,1);else if(a==="sclr")S.sim=S.sim.filter(x=>x.sem!==S.sem);else if(a==="ssave"){const B0=snap();setTimeout(()=>celebrate(B0),1400);S.sim.filter(x=>x.sem===S.sem).forEach(x=>S.grades.push({subj:x.subj,note:x.note,coef:x.coef,cl:null,mn:null,mx:null,sem:x.sem}));S.sim=S.sim.filter(x=>x.sem!==S.sem);toast("Notes enregistrées ")}else if(a==="tg"){S.hide[v]=!S.hide[v];S.cvOpen=true}else if(a==="tab")S.tab=v;else if(a==="sem"){if(+v===0)S.yv=true;else{S.yv=false;S.sem=+v}}else if(a==="trep")S.repOpen=!S.repOpen;else if(a==="rapp"){const R=repart();if(R){R.rows.forEach(x=>{S.sg[x.subj]=Math.max(5,Math.min(20,x.t))});S.repOpen=false;toast("Objectifs par matière mis à jour")}}else if(a==="per"){S.per=+v===3?3:2;if(S.sem>S.per)S.sem=S.per}else if(a==="del")S.grades.splice(+v,1);
+  else if(a==="goal")S.goal=Math.min(20,Math.max(5,Math.round((S.goal+ +v)*10)/10));
+  else if(a==="sgoal"){const o=stats(CV()).find(x=>x.subj===b.dataset.s);S.sg[b.dataset.s]=Math.min(20,Math.max(5,Math.round(((o?o.goal:S.goal)+ +v)*10)/10))}
+  else if(a==="add"){const q=id=>document.getElementById(id).value,err=document.getElementById("err"),subj=q("i-s").trim(),raw=num(q("i-n")),sur=num(q("i-b")),coef=num(q("i-c")),k=sur>0?20/sur:null,sc=v=>v==null||k==null?null:Math.round(v*k*100)/100;
+    if(!sur||sur<=0){err.textContent="Indique le barème de la note (par exemple 10 ou 20).";return}
+    if(!subj||raw==null||raw<0||raw>sur){err.textContent="Choisis une matière et entre une note entre 0 et "+nf(sur)+".";return}
+    const note=sc(raw),mn=sc(num(q("i-mn"))),mx=sc(num(q("i-mx"))),cl=sc(num(q("i-cl")));
+    if([cl,mn,mx].some(v=>v!=null&&(v<0||v>20))){err.textContent="Les infos de la classe doivent être sur le même barème que ta note.";return}
+    if(mn!=null&&mx!=null&&mn>mx){err.textContent="La note la plus basse doit être inférieure à la plus haute.";return}
+    const B0=snap();S.grades.push({subj,note,coef:coef||1,cl,mn,mx,sem:(S.sem=+((document.getElementById("i-p")||{}).value)||S.sem),sur,raw});ov.innerHTML="";toast("Note ajoutée ");setTimeout(()=>celebrate(B0),1400)}
+  save();render()});
+const TP=["Débutant","Régulier","Appliqué","Assidu","Rigoureux","Stratège","Expert","Maître","Excellence","Major"],TT=["Recrue","Curieux","Studieux","Appliqué","Persévérant","Stratège","Expert","Champion","Maître","Légende"],AV=["","","","","","","","","",""];
+function lvlInfo(x){let L=1;while(x>=25*L*(L+1))L++;return{lvl:L,lo:25*(L-1)*L,hi:25*L*(L+1),title:(tier()==="pro"?TP:TT)[Math.min(L-1,TT.length-1)],av:tier()==="pro"?"":AV[Math.min(L-1,AV.length-1)]}}
+const goalOf=(e,s)=>(e.sg&&e.sg[s]!=null)?e.sg[s]:(e.goal||14);
+function semData(e,sem){const m={},gs=(e.grades||[]).filter(g=>g.sem===sem);gs.forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0,cW:0,cT:0};o.W+=g.coef;o.T+=g.note*g.coef;if(g.cl!=null){o.cW+=g.coef;o.cT+=g.cl*g.coef}});
+  const subs=Object.keys(m).map(s=>{const o=m[s];return{s,avg:o.T/o.W,cl:o.cW?o.cT/o.cW:null,goal:goalOf(e,s)}});
+  return{gs,subs,gen:subs.length?mean(subs.map(x=>x.avg)):null,goal:e.goal||14}}
+function streakOf(e,sem){let c=0,b=0;(e.grades||[]).filter(g=>g.sem===sem).forEach(g=>{if(g.note>=goalOf(e,g.subj)){c++;b=Math.max(b,c)}else c=0});return b}
+function noteXP(e,sem){let x=0;const prev={};(e.grades||[]).filter(g=>g.sem===sem).forEach(g=>{x+=5;if(g.note>=goalOf(e,g.subj))x+=15;else if(g.note>=10)x+=5;if(g.note>=16)x+=10;if(prev[g.subj]!=null&&g.note>prev[g.subj])x+=10;prev[g.subj]=g.note});return x}
+function quests(e,sem){const d=semData(e,sem);if(!d.gs.length)return[];const q=[],cls=d.subs.filter(x=>x.cl!=null),st=streakOf(e,sem),mx=Math.max(...d.gs.map(g=>g.note)),low=d.subs.filter(x=>x.avg<10).length;
+  q.push({e:"",l:"Atteins ton objectif de moyenne",d:"Moyenne ≥ "+f(d.goal)+" (3 notes minimum)",p:Math.min(1,d.gen/d.goal),done:d.gs.length>=3&&d.gen>=d.goal,xp:50});
+  q.push({e:"",l:"Série de feu",d:"3 notes d’affilée au-dessus de ton objectif",p:Math.min(1,st/3),done:st>=3,xp:30});
+  q.push({e:"",l:"Aucune matière sous 10",d:"Au moins 3 matières, toutes à 10 ou plus",p:d.subs.length?1-low/d.subs.length:0,done:d.subs.length>=3&&low===0,xp:40});
+  q.push({e:"",l:"Une très bonne note",d:"Décroche une note de 16 ou plus",p:Math.min(1,mx/16),done:mx>=16,xp:20});
+  if(cls.length>=2){const u=cls.filter(x=>x.avg>x.cl).length,need=Math.ceil(cls.length/2);q.push({e:"",l:"Bats la classe",d:"Au-dessus de la classe dans "+need+" matières sur "+cls.length,p:Math.min(1,u/need),done:u>=need,xp:30})}
+  return q}
+function baseXP(){pack();let x=0;S.years.forEach(e=>[1,2,3].forEach(s=>{x+=noteXP(e,s);missions(e,s).forEach(m=>{x+=m.pay})}));return x}
+const BXP={n1:10,n10:10,n50:25,obj:25,b16:25,b20:50,s3:25,s5:50,jmp:25,cln:25,bcl:25,ply:25,prg:25,yrs:25,l5:25,l10:50};
+function totalXP(){const b=baseXP();let x=b;for(let i=0;i<4;i++){const nx=b+badges(x).filter(y=>y.on).reduce((a,y)=>a+(BXP[y.id]||0),0);if(nx===x)break;x=nx}return x}
+function moreBadges(L){const A={notes:0,hi:0,top:0,gc:0,rbd:false,av:0,sbj:0,sm:0,sp:0,grn:false,safe:false,reg:false,per:0,yrs:0,cs:0};
+ S.years.forEach(e=>{const gA=e.grades||[];if(gA.length)A.yrs++;let per=0;
+  [1,2,3].forEach(sem=>{const d=semData(e,sem);if(!d.gs.length)return;per++;A.notes+=d.gs.length;A.sm=Math.max(A.sm,streakOf(e,sem));if(d.gs.length>=3)A.av=Math.max(A.av,d.gen);
+   d.subs.forEach(x=>{A.sbj=Math.max(A.sbj,x.avg)});A.sp=Math.max(A.sp,d.subs.length);if(d.subs.length>=3&&d.subs.every(x=>x.avg>=x.goal))A.grn=true;
+   const mn=Math.min(...d.gs.map(g=>g.note));if(d.gs.length>=10&&mn>=8)A.safe=true;if(d.gs.length>=8&&mn>=10)A.reg=true;
+   const pv={};d.gs.forEach(g=>{if(g.note>=14)A.hi++;if(g.mx!=null&&g.note>=g.mx)A.top++;if(g.coef>=3&&g.note>=15)A.gc++;if(pv[g.subj]!=null&&pv[g.subj]<10&&g.note>=12)A.rbd=true;pv[g.subj]=g.note})});
+  A.per=Math.max(A.per,per);let run=0;gA.filter(g=>g.cl!=null).slice().sort((a,b)=>a.sem-b.sem).forEach(g=>{run=g.note>g.cl?run+1:0;A.cs=Math.max(A.cs,run)})});
+ const M=doneMs().length,Q=(id,l,d,on)=>({id,e:"",l,d,on});
+ return[Q("n25","25 notes","Ajoute 25 notes",A.notes>=25),Q("n100","100 notes","Ajoute 100 notes",A.notes>=100),Q("b14","Note ≥ 14","Décroche un 14 ou plus",A.hi>=1),Q("b18","Note ≥ 18","Décroche un 18 ou plus",A.hi>=1&&S.years.some(e=>(e.grades||[]).some(g=>g.note>=18))),
+ Q("av10","Passe la barre","Moyenne générale ≥ 10 sur une période",A.av>=10),Q("av12","Moyenne ≥ 12","Moyenne générale ≥ 12 sur une période",A.av>=12),Q("av15","Moyenne ≥ 15","Moyenne générale ≥ 15 sur une période",A.av>=15),Q("av16","Moyenne ≥ 16","Moyenne générale ≥ 16 sur une période",A.av>=16),
+ Q("s8","Série de 8","8 notes d’affilée ≥ objectif",A.sm>=8),Q("sb16","Matière ≥ 16","Une matière avec 16 de moyenne",A.sbj>=16),Q("sb18","Matière ≥ 18","Une matière avec 18 de moyenne",A.sbj>=18),
+ Q("hi5","5 notes ≥ 14","Cumule 5 notes de 14 ou plus",A.hi>=5),Q("hi10","10 notes ≥ 14","Cumule 10 notes de 14 ou plus",A.hi>=10),
+ Q("cl3","Devant la classe","3 notes d’affilée au-dessus de la classe",A.cs>=3),Q("cl5","Tête de classe","5 notes d’affilée au-dessus de la classe",A.cs>=5),
+ Q("top1","Meilleur de la classe","Égale la meilleure note de la classe",A.top>=1),Q("top3","Habitué du podium","3 fois la meilleure note de la classe",A.top>=3),
+ Q("rbd","Rebond","Passe de moins de 10 à 12 ou plus dans une matière",A.rbd),Q("grn","Tout au vert","Toutes tes matières à leur objectif (3 minimum)",A.grn),
+ Q("sgl","Je fixe mon cap","Définis un objectif sur 3 matières",Object.keys(S.sg||{}).length>=3),Q("per3","Année complète","Des notes sur 3 périodes d’une même année",A.per>=3),
+ Q("sj6","Touche-à-tout","Notes dans 6 matières sur une période",A.sp>=6),Q("gc","Gros coup","Une note ≥ 15 avec un coef 3 ou plus",A.gc>=1),
+ Q("ms1","Première mission","Accomplis une mission",M>=1),Q("ms5","5 missions","Accomplis 5 missions",M>=5),Q("ms15","15 missions","Accomplis 15 missions",M>=15),
+ Q("l3","Niveau 3","Atteins le niveau 3",L>=3),Q("l7","Niveau 7","Atteins le niveau 7",L>=7),Q("l15","Niveau 15","Atteins le niveau 15",L>=15),
+ Q("y3","Fidèle 3 ans","Des notes sur 3 années",A.yrs>=3),Q("rw","Récompense choisie","Choisis ta récompense avec tes parents",!!(S.rw&&S.rw.txt&&S.rw.txt.trim())),
+ Q("sf","Filet de sécurité","10 notes sur une période, aucune sous 8",A.safe),Q("rg8","Régulier","8 notes sur une période, aucune sous 10",A.reg)]}
+function badges(X0){pack();let notes=0,best=0,sm=0,obj=false,clean=false,beat=false,poly=false,prog=false,jump=false,yrs=0;
+  S.years.forEach(e=>{const sA=[];if((e.grades||[]).length)yrs++;[1,2,3].forEach(sem=>{const d=semData(e,sem);if(!d.gs.length)return;notes+=d.gs.length;d.gs.forEach(g=>{best=Math.max(best,g.note)});sm=Math.max(sm,streakOf(e,sem));
+    if(d.gs.length>=3&&d.gen>=d.goal)obj=true;if(d.subs.length>=3&&d.subs.every(x=>x.avg>=10))clean=true;
+    const cls=d.subs.filter(x=>x.cl!=null);if(cls.length>=2&&d.gen>mean(cls.map(x=>x.cl)))beat=true;
+    if(d.subs.filter(x=>x.avg>=x.goal).length>=3)poly=true;
+    const pv={};d.gs.forEach(g=>{if(pv[g.subj]!=null&&g.note-pv[g.subj]>=4)jump=true;pv[g.subj]=g.note});sA.push(d.gen)});
+    if(sA.length>=2&&sA[sA.length-1]>sA[0])prog=true});
+  const L=lvlInfo(X0==null?totalXP():X0).lvl;
+  const _B=[{id:"n1",e:"",l:"Première note",d:"Ajoute ta première note",on:notes>=1},{id:"n10",e:"",l:"10 notes",d:"Ajoute 10 notes",on:notes>=10},{id:"n50",e:"",l:"50 notes",d:"Ajoute 50 notes",on:notes>=50},
+  {id:"obj",e:"",l:"Objectif atteint",d:"Moyenne ≥ objectif sur un semestre",on:obj},{id:"b16",e:"",l:"Note ≥ 16",d:"Décroche un 16 ou plus",on:best>=16},{id:"b20",e:"",l:"Le 20 !",d:"Décroche un 20/20",on:best>=20},
+  {id:"s3",e:"",l:"Série de 3",d:"3 notes d’affilée ≥ objectif",on:sm>=3},{id:"s5",e:"",l:"Série de 5",d:"5 notes d’affilée ≥ objectif",on:sm>=5},
+  {id:"jmp",e:"",l:"Grosse remontée",d:"+4 points d’une note à l’autre",on:jump},{id:"cln",e:"",l:"Aucune matière sous 10",d:"Sur un semestre, avec 3 matières mini",on:clean},
+  {id:"bcl",e:"",l:"Au-dessus de la classe",d:"Moyenne générale > classe",on:beat},{id:"ply",e:"",l:"Polyvalent",d:"3 matières au-dessus de leur objectif",on:poly},
+  {id:"prg",e:"",l:"Progression sur l’année",d:"Meilleure moyenne en fin d’année qu’au début",on:prog},{id:"yrs",e:"",l:"Fidèle",d:"Des notes sur 2 années",on:yrs>=2},
+  {id:"l5",e:"",l:"Niveau 5",d:"Atteins le niveau 5",on:L>=5},{id:"l10",e:"",l:"Niveau 10",d:"Atteins le niveau 10",on:L>=10}];return _B.concat(moreBadges(L))}
+const snap=()=>({lv:lvlInfo(totalXP()).lvl,ids:badges().filter(b=>b.on).map(b=>b.id),ms:doneMs()});
+function confetti(){if(tier()==="pro")return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="conf";w.setAttribute("aria-hidden","true");const E=["","","","",""];for(let i=0;i<22;i++){const s=document.createElement("span");s.textContent=E[i%5];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.5+"s";w.appendChild(s)}document.body.appendChild(w);setTimeout(()=>w.remove(),2600)}
+function celebrate(B0){const B1=snap(),msg=[];if(B1.lv>B0.lv){const L=lvlInfo(totalXP());msg.push("Niveau "+L.lvl+" : "+L.title+" !")}
+  badges().filter(b=>b.on&&!B0.ids.includes(b.id)).forEach(b=>msg.push("Badge : "+b.l+" (+"+(BXP[b.id]||0)+" XP)"));
+  doneMs().filter(m=>!(B0.ms||[]).some(x=>x.k===m.k)).forEach(m=>msg.push("Mission accomplie : "+m.l+" (+"+m.pay+" XP)"));if(msg.length){toast(msg.slice(0,3).join(" · ")+(msg.length>3?" · +"+(msg.length-3)+" autres":""));confetti()}}
+function xpCard(){const X=totalXP(),L=lvlInfo(X),p=Math.min(100,(X-L.lo)/(L.hi-L.lo)*100);return `<button class="card" data-a="tab" data-v="rew" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card)"><div class="sub"><span style="font-size:34px">${L.av||`<span class="avn">${L.lvl}</span>`}</span><span style="text-align:right"><b>Niveau ${L.lvl} · ${L.title}</b><br><span class="mute">${X} XP</span></span></div><div class="track" style="margin:8px 0 4px"><div class="fill" style="width:${p}%;background:var(--sun)"></div></div><div class="mute" style="font-size:13px">Encore ${L.hi-X} XP pour le niveau ${L.lvl+1} · voir mes récompenses</div></button>`}
+const RW=()=>S.rw||(S.rw={txt:"",t:"gen",v:14});
+const LID={"Atteins ton objectif de moyenne":"gen","Série de feu":"st3","Aucune matière sous 10":"n10","Une très bonne note":"b16","Bats la classe":"cls"};
+const msKey=(e,sem,id)=>e.id+"|"+sem+"|"+id;
+function mkMission(e,sem,id,d,Q){const k=msKey(e,sem,id),st=(S.ms&&S.ms[k])||{},acc=st.s==="acc",skip=st.s==="skip",P=id.split(":"),t=P[0],sj=P.slice(1).join(":");let m=null;
+  const q=Q.find(x=>LID[x.l]===id);
+  if(q)m={e:q.e,l:q.l,d:q.d,p:q.p,done:q.done,xp:q.xp,auto:true};
+  else if(t==="gp"){const v=st.v;m={e:"",l:"Gagne 0,5 pt de moyenne générale",d:"Ta moyenne générale doit monter de 0,5 point à partir d’aujourd’hui",p:acc&&v!=null?Math.max(0,Math.min(1,(d.gen-v)/0.5)):0,done:acc&&v!=null&&d.gen>=v+0.5,xp:40,auto:false}}
+  else{const x=d.subs.find(y=>y.s===sj);if(!x)return null;
+    if(t==="sg")m={e:"",l:"Amène "+sj+" à "+f(x.goal),d:"Moyenne actuelle : "+f(x.avg)+" · objectif : "+f(x.goal),p:Math.min(1,x.avg/x.goal),done:x.avg>=x.goal,xp:50,auto:false};
+    else if(t==="s10")m={e:"",l:"Repasse "+sj+" au-dessus de 10",d:"Moyenne actuelle : "+f(x.avg),p:Math.min(1,x.avg/10),done:x.avg>=10,xp:40,auto:false};
+    else if(t==="nx"){const later=st.n!=null?d.gs.filter(g=>g.subj===sj).slice(st.n):[],ok=later.some(g=>g.note>=x.goal);m={e:"",l:"Prochain contrôle de "+sj+" ≥ "+f(x.goal),d:"Une note de "+f(x.goal)+" ou plus à ton prochain contrôle",p:ok?1:0,done:acc&&ok,xp:30,auto:false}}
+    else if(t==="gn"){const v=st.v;m={e:"",l:"Gagne 1 point en "+sj,d:"Ta moyenne de "+sj+" doit passer de "+(v!=null?f(v):f(x.avg))+" à "+f((v!=null?v:x.avg)+1),p:acc&&v!=null?Math.max(0,Math.min(1,x.avg-v)):0,done:acc&&v!=null&&x.avg>=v+1,xp:40,auto:false}}
+    else return null}
+  m.id=id;m.k=k;m.acc=acc;m.skip=skip;m.max=m.auto?m.xp*2:m.xp;
+  m.pay=m.done?(acc?m.max:(m.auto&&!skip?m.xp:0)):0;return m}
+function missions(e,sem){const d=semData(e,sem);if(!d.gs.length)return[];const Q=quests(e,sem),subs=[...d.subs].sort((a,b)=>(b.goal-b.avg)-(a.goal-a.avg)),weak=subs.filter(x=>x.avg<x.goal);
+  const cats=[subs.filter(x=>x.avg<10).map(x=>"s10:"+x.s),weak.slice(0,4).map(x=>"nx:"+x.s),["gen"],weak.slice(0,4).map(x=>"gn:"+x.s),["st3"],weak.filter(x=>x.goal-x.avg<=2).map(x=>"sg:"+x.s),["n10"],["gp"],["b16"],["cls"]],ids=[];
+  for(let i=0;cats.some(c=>i<c.length);i++)cats.forEach(c=>{if(i<c.length)ids.push(c[i])});
+  Object.keys(S.ms||{}).forEach(k=>{const P=k.split("|"),id=P.slice(2).join("|");if(P[0]===e.id&&+P[1]===sem&&!ids.includes(id))ids.push(id)});
+  return ids.map(id=>mkMission(e,sem,id,d,Q)).filter(Boolean)}
+function offers(ms){const c=ms.filter(m=>!m.done&&!m.acc&&!m.skip),out=[],used=new Set(),sjOf=m=>m.id.includes(":")?m.id.split(":").slice(1).join(":"):"";
+  c.forEach(m=>{const s=sjOf(m);if(out.length<3&&(!s||!used.has(s))){out.push(m);if(s)used.add(s)}});c.forEach(m=>{if(out.length<3&&!out.includes(m))out.push(m)});return out}
+function doneMs(){pack();const o=[];S.years.forEach(e=>[1,2,3].forEach(s=>missions(e,s).forEach(m=>{if(m.done&&m.pay>0)o.push({k:m.k,l:m.l,pay:m.pay})})));return o}
+function mCard(m,kind){const bar=`<div class="track" style="margin:10px 0 0"><div class="fill" style="width:${m.p*100}%;background:var(--${m.done?"good":"hero"})"></div></div>`;
+  if(kind==="done")return `<div class="card" style="padding:12px 16px"><div class="sub"><span>${esc(m.l)}</span><b class="good">+${m.pay} XP</b></div></div>`;
+  if(kind==="act")return `<div class="card"><div class="sub"><span><b>${esc(m.l)}</b></span><b class="mute">+${m.max} XP</b></div><div class="mute" style="font-size:13px">${esc(m.d)}</div>${bar}<button class="x" style="padding:8px 0 0;font-size:13px" data-a="mskip" data-v="${esc(m.id)}">Abandonner</button></div>`;
+  return `<div class="card"><div class="sub"><span><b>${esc(m.l)}</b></span></div><div class="mute" style="font-size:13px">${esc(m.d)}</div><div style="font-size:13px;margin-top:6px">${m.auto?"+"+m.xp+" XP, ou <b>+"+m.max+" XP</b> si tu la relèves":"<b>+"+m.max+" XP</b> si tu la relèves"}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0;padding:10px" data-a="macc" data-v="${esc(m.id)}">Relever le défi</button><button class="btn alt" style="margin:0;padding:10px" data-a="mskip" data-v="${esc(m.id)}">Passer</button></div></div>`}
+function missionsHtml(e){const ms=missions(e,S.sem);let h=`<h2>Missions · ${PW()} ${S.sem}</h2><p class="mute" style="margin:-4px 0 10px;font-size:14px">Relève une mission pour gagner plus d’XP. Passe celles qui ne te tentent pas : d’autres arrivent.</p>`;
+  if(!ms.length)return h+`<div class="card empty"><p class="mute">Ajoute des notes pour recevoir tes premières missions.</p></div>`;
+  const act=ms.filter(m=>m.acc&&!m.done),off=offers(ms),dn=ms.filter(m=>m.done&&m.pay>0),sk=ms.filter(m=>m.skip).length;
+  h+=`<p class="mute" style="margin:0 0 6px"><b>À relever</b></p>`+(off.length?off.map(m=>mCard(m,"off")).join(""):`<div class="card empty"><p class="mute">Plus de nouvelle mission pour l’instant. Ajoute des notes pour en débloquer.</p></div>`);
+  if(act.length)h+=`<p class="mute" style="margin:14px 0 6px"><b>En cours</b> · ${act.length}/3</p>`+act.map(m=>mCard(m,"act")).join("");
+  if(sk)h+=`<button class="x" style="font-size:13px;padding:2px 0" data-a="mrest">Revoir les ${sk} mission${sk>1?"s":""} passée${sk>1?"s":""}</button>`;
+  if(dn.length)h+=`<p class="mute" style="margin:14px 0 6px"><b>Accomplies</b> · ${dn.length}</p>`+dn.map(m=>mCard(m,"done")).join("");
+  return h}
+function missionsCard(){pack();const e=curY(),ms=missions(e,S.sem);if(!ms.length)return"";const act=ms.filter(m=>m.acc&&!m.done),off=offers(ms),m=act[0]||off[0];if(!m)return"";
+  return `<button class="card" data-a="tab" data-v="rew" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card)"><div class="sub"><b>Missions</b><span class="mute">${act.length} en cours · ${off.length} à relever</span></div><div style="margin-top:8px">${m.e} ${esc(m.l)}</div><div class="track" style="margin:8px 0 0"><div class="fill" style="width:${m.p*100}%;background:var(--hero)"></div></div></button>`}
+function rew(){pack();const X=totalXP(),L=lvlInfo(X),B=badges(),e=curY(),Q=quests(e,S.sem),p=Math.min(100,(X-L.lo)/(L.hi-L.lo)*100),n=B.filter(b=>b.on).length,N=lvlInfo(L.hi);
+  let h=`<div class="top"><h1>Récompenses </h1>${seg()}</div>`;
+  h+=`<div class="card hero" style="display:block;text-align:center"><div style="font-size:56px;line-height:1.1">${L.av||`<span class="avn big">${L.lvl}</span>`}</div><b style="font-size:20px">Niveau ${L.lvl} · ${L.title}</b><div class="track" style="background:rgba(255,255,255,.25);margin:12px 0 6px"><div class="fill" style="width:${p}%;background:var(--sun)"></div></div><p style="margin:0">${X} XP · encore ${L.hi-X} pour devenir ${N.title}</p></div>`;
+  h+=`<details class="card"><summary><b>Comment gagner des XP ?</b></summary><ul class="plan"><li>+5 par note ajoutée</li><li>+15 si la note atteint ton objectif, ou +5 si elle est ≥ 10</li><li>+10 pour une note ≥ 16</li><li>+10 si tu fais mieux que ta note précédente dans la matière</li><li>Badges : +10 à +50 XP chacun, affichés sous la médaille</li><li>Missions : +20 à +50 XP, doublés si tu relèves la mission avant de l’accomplir. Les missions spéciales ne rapportent que si tu les relèves</li></ul></details>`;
+  h+=missionsHtml(e);
+  const R=RW(),cur=R.t==="gen"?semData(e,S.sem).gen:L.lvl,ok=cur!=null&&cur>=R.v,st=R.t==="gen"?0.5:1;
+  h+=`<h2>Ma récompense</h2><div class="card"><p class="mute" style="margin:0">À choisir avec tes parents.</p><label for="rw-t">Ce que je veux gagner</label><input id="rw-t" data-t="rwtxt" maxlength="60" placeholder="Une sortie ciné, un jeu…" value="${esc(R.txt)}"><label>Je la débloque quand…</label><div><button class="chip ${R.t==="gen"?"on":""}" data-a="rwt" data-v="gen">ma moyenne atteint</button><button class="chip ${R.t==="lvl"?"on":""}" data-a="rwt" data-v="lvl">j’atteins le niveau</button></div><div class="row"><span class="mute">${R.t==="gen"?"Moyenne du "+PW()+" "+S.sem:"Niveau"}</span><div class="step l" role="group"><button data-a="rwv" data-v="${-st}" aria-label="Baisser">−</button><span>${R.t==="gen"?f(R.v):R.v}</span><button data-a="rwv" data-v="${st}" aria-label="Monter">+</button></div></div>`;
+  h+=`<div class="track" style="margin-top:14px"><div class="fill" style="width:${cur==null?0:Math.min(100,cur/R.v*100)}%;background:var(--${ok?"good":"hero"})"></div></div><p class="${ok?"good":"mute"}" style="margin:6px 0 0">${ok?"Débloquée ! Va la réclamer"+(R.txt?" : "+esc(R.txt):"")+".":cur==null?"Ajoute des notes pour suivre ta progression.":R.txt?"Plus que "+(R.t==="gen"?f(R.v-cur)+" pt":(R.v-cur)+" niveau(x)")+" pour : "+esc(R.txt):"Écris ta récompense pour démarrer."}</p></div>`;
+  h+=`<h2>Badges ${n}/${B.length}</h2><div class="tiles">${B.map(b=>`<div class="tile" style=""><span class="e" style="${b.on?"":"filter:grayscale(1)"}">${medal(b)}</span><b style="font-size:16px">${b.l}</b><small>${b.d}</small><span class="bxp ${b.on?"on":""}">${b.on?"+"+BXP[b.id]+" XP gagnés":"+"+BXP[b.id]+" XP"}</span></div>`).join("")}</div>`;
+  return h}
+function delSheet(id){const e=S.years.find(x=>x.id===id);return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Supprimer une année"><h1 style="font-size:20px">Supprimer ${esc(e.label)} ?</h1><p>Les ${(e.grades||[]).length} notes de cette année, ses objectifs et son parcours seront effacés définitivement. Les XP et badges gagnés grâce à elles seront aussi retirés.</p><button class="btn" style="background:var(--bad)" data-a="ydel" data-v="${esc(id)}">Oui, supprimer</button><button class="btn alt" data-a="yrs">Annuler</button></div></div>`}
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.t==="rwtxt"){RW().txt=e.target.value.slice(0,60);S.rwOpen=true;save();render()}});
+const IMP={rows:null,files:[],busy:false,err:"",ready:false,sm:null,max:0,types:"",ctl:null};
+async function impInit(){if(IMP.ready)return;try{if(typeof claude!=="undefined"){IMP.sm=await claude.use("sample");if(IMP.sm){const l=await IMP.sm.limits().catch(()=>null);IMP.max=l&&l.images?l.images.maxCount:0;IMP.types=l&&l.images?l.images.mediaTypes.join(","):""}}}catch(e){IMP.sm=null}IMP.ready=true}
+const impOpen=()=>!!document.getElementById("ov").querySelector("[data-imp]");
+function impRender(){const ov=document.getElementById("ov"),o=ov.querySelector(".sheet"),t=o?o.scrollTop:0;ov.innerHTML=impSheet();const n=ov.querySelector(".sheet");if(n)n.scrollTop=t}
+function impCount(){const n=(IMP.rows||[]).filter(r=>r.on).length,b=document.getElementById("impb");if(b)b.textContent="Ajouter "+n+" note"+(n>1?"s":"")}
+const nf=v=>v==null?"":String(Math.round(v*100)/100).replace(".",",");
+function normSubj(s){s=String(s||"").trim();const t=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const m=[[/math/,"Maths"],[/fran[cç]/,"Français"],[/hist|geo/,"Histoire-géo"],[/angl/,"Anglais"],[/espag/,"Espagnol"],[/allem/,"Allemand"],[/ital/,"Italien"],[/\bsvt\b|vie et de la terre|vie & terre|sciences de la vie/,"SVT"],[/phys.*chim|chim/,"Physique-chimie"],[/techno/,"Technologie"],[/\beps\b|sportive|\bsport/,"EPS"],[/arts? plast/,"Arts plastiques"],[/music/,"Musique"],[/philo/,"Philosophie"],[/^ses$|economiques et sociales/,"SES"],[/^nsi$|numerique et sciences/,"NSI"],[/^emc$|moral et civique/,"EMC"]];
+  for(const [r,n] of m)if(r.test(t))return n;return s}
+function dateKey(s){const m=/^(\d{1,2})[\/.-](\d{1,2})/.exec(String(s||""));if(!m)return null;const d=+m[1],mo=+m[2];if(mo<1||mo>12||d<1||d>31)return null;return(mo>=8?mo-8:mo+4)*100+d}
+function impClean(a){const out=[],names=SUBJ();
+  a.forEach(x=>{if(!x||typeof x!=="object")return;let sur=num(x.sur);if(!sur||sur<=0)sur=20;const k=20/sur,sc=v=>{const n=num(v);return n==null?null:Math.round(n*k*100)/100};
+    const note=sc(x.note);if(note==null||note<0||note>20)return;
+    let subj=String(x.subj||"").trim();if(!names.includes(subj))subj=normSubj(subj);if(!subj)return;
+    let coef=num(x.coef);if(coef==null||coef<=0)coef=1;
+    const sem=[1,2,3].includes(+x.sem)&&+x.sem<=NP()?+x.sem:S.sem;let mn=sc(x.mn),mx=sc(x.mx);if(mn!=null&&mx!=null&&mn>mx){mn=null;mx=null}
+    out.push({on:true,subj,note,coef,cl:sc(x.cl),mn,mx,sem,date:dateKey(x.date)})});
+  if(out.length&&out.every(r=>r.date!=null))out.sort((p,q)=>p.date-q.date);
+  out.forEach(r=>{r.dup=S.grades.some(g=>g.sem===r.sem&&g.subj===r.subj&&g.note===r.note&&g.coef===r.coef);if(r.dup)r.on=false});
+  return out}
+const impPrompt=()=>`Tu lis une ou plusieurs captures d’écran de l’application Pronote (relevé de notes d’un élève français). Extrais CHAQUE note chiffrée de devoir visible.
+Réponds uniquement par un tableau JSON. Chaque élément : {"subj": nom de la matière, "note": nombre, "sur": barème (20 par défaut), "coef": coefficient ou null, "cl": moyenne de la classe pour CE devoir (pas la moyenne de la matière) ou null, "mn": note la plus basse de la classe ou null, "mx": note la plus haute de la classe ou null, "date": "JJ/MM" ou null, "sem": 1 ou 2 ou null}.
+Règles : nombres avec un point décimal. N’invente jamais une valeur absente de l’image : mets null. Ignore les absences, dispenses et notes non chiffrées (Abs, Disp, N.Not, Inapte, Non rendu), ainsi que les moyennes de matière ou générales. ${NP()===3?'"sem" vaut 1, 2 ou 3 pour Trimestre 1, 2 ou 3, sinon null.':'"sem" vaut 1 pour Semestre 1 ou Trimestre 1, 2 pour Semestre 2 ou Trimestre 3, sinon null.'} Pour la matière, utilise exactement l’un de ces noms s’il correspond : ${SUBJ().join(", ")} ; sinon le nom tel qu’affiché. N’écris aucun nom ni prénom. Si l’image n’est pas un relevé de notes lisible, réponds [].`;
+const impErr=c=>({not_granted:"Il faut autoriser Claude à lire tes captures pour utiliser l’import.",rate_limited:"Trop de demandes pour l’instant. Réessaie dans quelques minutes.",image_rejected:"Cette image ne peut pas être lue. Choisis une capture en JPEG, PNG ou WebP.",invalid_json:"Je n’ai pas réussi à lire cette capture. Essaie une capture plus nette.",session_expired:"Reconnecte-toi à Claude, puis recommence.",cancelled:""})[c]??"L’import a échoué. Réessaie, ou ajoute tes notes à la main.";
+async function impGo(){if(!IMP.sm||!IMP.files.length)return;IMP.busy=true;IMP.err="";IMP.ctl=new AbortController();impRender();
+  try{const raw=await IMP.sm.json(impPrompt(),{images:IMP.files,signal:IMP.ctl.signal,modelTier:"default"});
+    const arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.notes)?raw.notes:[]);IMP.rows=impClean(arr);
+    if(!IMP.rows.length){IMP.rows=null;IMP.err="Aucune note lisible sur cette capture. Essaie une capture plus nette, ou ajoute tes notes à la main."}
+  }catch(e){IMP.rows=null;IMP.err=impErr(e&&e.code)}
+  IMP.busy=false;IMP.ctl=null;if(impOpen())impRender()}
+function impAdd(){const B0=snap(),rows=(IMP.rows||[]).filter(r=>r.on),err=document.getElementById("impe");
+  if(!rows.length){err.textContent="Coche au moins une note à ajouter.";return}
+  if(rows.some(r=>!String(r.subj||"").trim()||r.note==null||r.note<0||r.note>20||r.coef==null||r.coef<=0||(r.mn!=null&&r.mx!=null&&r.mn>r.mx))){err.textContent="Une ligne est incomplète : il faut une matière, une note entre 0 et 20 et un coefficient supérieur à 0, et la note la plus basse doit rester sous la plus haute.";return}
+  rows.forEach(r=>S.grades.push({subj:r.subj.trim(),note:r.note,coef:r.coef,cl:r.cl,mn:r.mn,mx:r.mx,sem:r.sem}));
+  IMP.rows=null;IMP.files=[];document.getElementById("ov").innerHTML="";save();render();toast(rows.length+" note"+(rows.length>1?"s":"")+" ajoutée"+(rows.length>1?"s":"")+" ");setTimeout(()=>celebrate(B0),1400)}
+function impSheet(){const r=IMP.rows;let h=`<div class="ov" data-a="close"><div class="sheet" data-imp="1" role="dialog" aria-label="Importer depuis Pronote"><h1 style="font-size:20px">Importer depuis Pronote</h1>`;
+  if(!IMP.ready)return h+`<p class="mute">Chargement…</p></div></div>`;
+  if(!IMP.sm||!IMP.max)return h+`<p>L’import par capture n’est pas disponible ici.</p><p class="mute">Il faut ouvrir l’appli dans Claude, avec un compte connecté. Tu peux toujours ajouter tes notes à la main.</p><button class="btn alt" data-a="close">Fermer</button></div></div>`;
+  if(IMP.busy)return h+`<p>Claude lit ${IMP.files.length>1?"tes captures":"ta capture"}… cela peut prendre jusqu’à une minute.</p><button class="btn alt" data-a="impstop">Arrêter</button></div></div>`;
+  if(!r){h+=`<p class="mute">Dans Pronote, ouvre la page des notes et fais une capture d’écran où l’on voit la matière, la note, le coefficient et, si possible, la moyenne, la note la plus basse et la plus haute de la classe.${IMP.max>1?` Tu peux choisir jusqu’à ${IMP.max} captures.`:""}</p>
+    <label for="impf" style="margin-top:10px">Tes captures d’écran</label><input id="impf" type="file" data-t="impfile" accept="${esc(IMP.types||"image/*")}" ${IMP.max>1?"multiple":""}>
+    ${IMP.files.length?`<p class="mute" style="margin:8px 0 0">${IMP.files.map(x=>esc(x.name)).join(", ")}</p>`:""}${IMP.err?`<p class="bad" role="alert" style="margin:10px 0 0">${IMP.err}</p>`:""}
+    <p class="mute" style="font-size:13px">Les captures sont envoyées à Claude pour lire les notes, avec ton accord. L’appli ne les garde pas.</p>
+    <button class="btn" data-a="impgo" ${IMP.files.length?"":"disabled"}>Lire les notes</button><button class="btn alt" data-a="close">Annuler</button></div></div>`;return h}
+  const n=r.filter(x=>x.on).length;
+  h+=`<p class="mute">${r.length} note${r.length>1?"s":""} trouvée${r.length>1?"s":""}. <b>Vérifie chaque ligne</b> : la lecture peut se tromper, surtout sur les coefficients. Corrige ou décoche ce que tu ne veux pas ajouter.</p><datalist id="dl2">${SUBJ().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`;
+  h+=r.map((x,i)=>`<div class="card impr" style="padding:12px"><div class="sub"><label style="margin:0;display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-r="${i}" data-f="on" ${x.on?"checked":""} style="width:20px;height:20px">Ajouter</label>${x.dup?`<span class="mid" style="font-size:13px">déjà présente ?</span>`:""}<button class="x" data-a="impdel" data-v="${i}" aria-label="Retirer cette ligne">✕</button></div>
+    <label for="r${i}s" style="margin-top:6px">Matière</label><input id="r${i}s" list="dl2" data-r="${i}" data-f="subj" value="${esc(x.subj)}">
+    <div class="g3" style="margin-top:8px"><div><span class="mute">Note /20</span><input inputmode="decimal" aria-label="Note sur 20" data-r="${i}" data-f="note" value="${nf(x.note)}"></div><div><span class="mute">Coeff.</span><input inputmode="decimal" aria-label="Coefficient" data-r="${i}" data-f="coef" value="${nf(x.coef)}"></div><div><span class="mute">Semestre</span><select aria-label="Semestre" data-r="${i}" data-f="sem">${PLIST().map(n=>`<option value="${n}" ${x.sem===n?"selected":""}>${PC()}${n}</option>`).join("")}</select></div></div>
+    <div class="g3" style="margin-top:8px"><div><span class="mute">Moy. classe</span><input inputmode="decimal" aria-label="Moyenne de la classe" data-r="${i}" data-f="cl" value="${nf(x.cl)}"></div><div><span class="mute">Plus basse</span><input inputmode="decimal" aria-label="Note la plus basse" data-r="${i}" data-f="mn" value="${nf(x.mn)}"></div><div><span class="mute">Plus haute</span><input inputmode="decimal" aria-label="Note la plus haute" data-r="${i}" data-f="mx" value="${nf(x.mx)}"></div></div></div>`).join("");
+  return h+`<p id="impe" class="bad" role="alert" style="margin:10px 0 0;font-size:14px"></p><button class="btn" id="impb" data-a="impadd">Ajouter ${n} note${n>1?"s":""}</button><button class="btn alt" data-a="impback">Choisir d’autres captures</button><button class="btn alt" data-a="close">Annuler</button></div></div>`}
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
+  if(d.t==="impfile"){IMP.files=[...t.files].slice(0,IMP.max||4);IMP.err="";impRender();return}
+  if(d.r!=null&&d.f&&IMP.rows){const r=IMP.rows[+d.r];if(!r)return;if(d.f==="on")r.on=t.checked;else if(d.f==="subj")r.subj=t.value;else if(d.f==="sem")r.sem=+t.value;else r[d.f]=num(t.value);impCount()}});
+function cvUpd(){const p=document.getElementById("cv");if(!p)return;const n=num(document.getElementById("i-n").value),b=num(document.getElementById("i-b").value);p.className="mute";if(n==null||!b||b<=0){p.textContent="";return}if(n<0||n>b){p.className="bad";p.textContent="La note ne peut pas dépasser "+nf(b)+".";return}p.textContent=b===20?"":"= "+nf(n*20/b)+" / 20 dans l’appli"}
+document.addEventListener("input",e=>{const d=e.target.dataset||{};if(d.i==="bc")document.getElementById("i-b").value=e.target.value;if(d.i==="bc"||d.i==="cv")cvUpd()});
+function tier(){return"brand"}
+/* ---- écrans simplifiés ---- */
+const hdr=(t,gear)=>`<div class="top"><h1>${t}</h1><div class="hr">${seg()}</div></div>`;
+function xpMini(){const X=totalXP(),L=lvlInfo(X),p=Math.min(100,(X-L.lo)/(L.hi-L.lo)*100);return `<button class="card" data-a="tab" data-v="rew" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);padding:12px 16px"><span style="font-size:28px">${L.av||`<span class="avn" style="width:34px;height:34px;font-size:16px">${L.lvl}</span>`}</span><span style="flex:1"><b>Niveau ${L.lvl} · ${L.title}</b><span class="track" style="display:block;margin:6px 0 0"><span class="fill" style="display:block;width:${p}%;background:var(--sun)"></span></span></span><span class="mute" style="font-size:13px">${X} XP</span></button>`}
+function missionHome(){pack();const e=curY(),ms=missions(e,S.sem);if(!ms.length)return"";const act=ms.filter(m=>m.acc&&!m.done),off=offers(ms),m=act[0]||off[0];
+  if(!m)return `<h2>Ta mission</h2><div class="card"><b>Toutes les missions du moment sont faites </b><p class="mute" style="margin:6px 0 0">Ajoute de nouvelles notes pour en débloquer.</p></div>`;
+  return `<h2>Ta mission</h2>`+mCard(m,m.acc?"act":"off")+`<button class="x" style="font-size:14px;padding:2px 0 8px;color:var(--acc)" data-a="tab" data-v="rew">Toutes les missions · ${act.length} en cours, ${off.length} à relever ›</button>`}
+function home(){const k=K();let h=brandHdr(k);
+  if(!S.lvl)return h+welcome();
+  if(["1re","Tle"].includes(S.lvl)&&(!S.fil||(S.fil==="gen"&&S.spe.length!==(S.lvl==="Tle"?2:3))||(S.fil==="tech"&&!S.ser)))h+=`<div class="card mission"><b>Complète ton parcours</b>Choisis ta voie et tes spécialités pour retrouver tes matières.<button class="btn" data-a="par" >Choisir</button></div>`;
+  if(!k)return h+empty();
+  h+=kpiHero(k)+trendCard()+streakCard();
+  h+=xpMini()+adviceHtml(k);
+  return h+``}
+function subj(){const k=K();let h=hdr("Tes matières");if(!k)return h+empty();
+  k.sorted.slice().reverse().forEach(o=>{const open=S.openSub===o.subj;
+    h+=`<div class="card" style="padding:0"><button class="srow" data-a="tsub" data-v="${esc(o.subj)}" aria-expanded="${open}"><span style="flex:1;font-weight:600">${esc(o.subj)}</span><span class="big ${col(o)}" style="font-size:22px">${f(o.avg)}</span><span class="mute" aria-hidden="true">${open?"▴":"▾"}</span></button><div style="padding:0 16px ${open?"4px":"16px"}">${bar(o)}</div>`;
+    if(open)h+=`<div style="padding:0 16px 16px">${legend}<div class="row"><span class="mute">Objectif pour cette matière</span><div class="step l" role="group"><button data-a="sgoal" data-s="${esc(o.subj)}" data-v="-0.1" aria-label="Baisser">−</button><span>${f(o.goal)}</span><button data-a="sgoal" data-s="${esc(o.subj)}" data-v="0.1" aria-label="Monter">+</button></div></div><ul class="plan">${plan(o).map(t=>`<li>${t}</li>`).join("")}</ul><div style="margin-top:12px">${S.grades.map((x,i)=>({x,i})).filter(({x})=>x.sem===S.sem&&x.subj===o.subj).map(({x,i})=>`<span class="chip n">${f(x.note)}<em>${x.sur&&x.sur!==20?nf(x.raw)+"/"+x.sur+" · ":""}coef ${f(x.coef,x.coef%1?1:0)}</em><button class="x" data-a="del" data-v="${i}" aria-label="Supprimer cette note">✕</button></span>`).join("")}</div></div>`;
+    h+=`</div>`});
+  return h+``}
+function stat(){const k=K();let h=hdr("Tes stats");if(!k)return h+empty();
+  h+=tiles(k,["goal","cls","tr","up","top","low"]);
+  return h}
+function rew(){pack();const X=totalXP(),L=lvlInfo(X),B=badges(),e=curY(),p=Math.min(100,(X-L.lo)/(L.hi-L.lo)*100),n=B.filter(b=>b.on).length,N=lvlInfo(L.hi);
+  let h=hdr("Missions");
+  h+=`<div class="card hero" style="display:block;text-align:center;padding:14px"><div style="font-size:44px;line-height:1.1">${L.av||`<span class="avn big">${L.lvl}</span>`}</div><b style="font-size:18px">Niveau ${L.lvl} · ${L.title}</b><div class="track" style="background:rgba(255,255,255,.25);margin:10px 0 6px"><div class="fill" style="width:${p}%;background:var(--sun)"></div></div><p style="margin:0;font-size:14px">${X} XP · encore ${L.hi-X} pour devenir ${N.title}</p></div>`;
+  h+=missionsHtml(e);
+  h+=`<details class="card"><summary><b>Comment gagner des XP ?</b></summary><ul class="plan"><li>+5 par note ajoutée</li><li>+15 si la note atteint ton objectif, ou +5 si elle est ≥ 10</li><li>+10 pour une note ≥ 16</li><li>+10 si tu fais mieux que ta note précédente dans la matière</li><li>Badges : +10 à +50 XP chacun, affichés sous la médaille</li><li>Missions : +20 à +50 XP, doublés si tu relèves la mission avant de l’accomplir. Les missions spéciales ne rapportent que si tu les relèves</li></ul></details>`;
+  return h}
+function settingsSheet(){return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Réglages"><h1 style="font-size:20px">Réglages</h1><button class="btn alt" style="text-align:left" data-a="par">Mon parcours</button><button class="btn alt" style="text-align:left" data-a="yrs">Mes années scolaires · ${esc(curLabel())}</button><button class="btn alt" style="text-align:left" data-a="imp">Importer depuis Pronote</button><button class="btn alt" data-a="close">Fermer</button></div></div>`}
+/* ---- pastilles latérales et pages dédiées ---- */
+const PILL=["sim","bdg","rwd","set","xp","cv","mst"];
+const PIL={
+ sim:["Simuler une note",'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>'],
+ bdg:["Badges",'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"/>'],
+ rwd:["Ma récompense",'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M12 9v11M4 13.5h16M12 9C10 5 6.5 6 7.5 8.5 8.3 10 12 9 12 9Zm0 0c2-4 5.5-3 4.5-.5C15.7 10 12 9 12 9Z"/>'],
+ set:["Réglages",'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'],
+ xp:["Comment gagner des XP",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'],
+ cv:["Courbes par matière",'<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/>'],
+ mst:["Plus de chiffres",'<path d="M5 20V10M12 20V4M19 20v-7"/>'],
+ imp:["Importer depuis Pronote",'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'],
+ par:["Mon parcours",'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'],
+ yrs:["Mes années scolaires",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>']};
+const RT={home:[],subj:["sim"],rew:["bdg","rwd","xp"],stat:["cv"]};
+const railTab=()=>PILL.includes(S.tab)?(S.prev||"home"):S.tab;
+const railHtml=()=>(RT[railTab()]||[]).map(k=>{const [l,svg]=PIL[k],pg=PILL.includes(k);return `<button ${pg?`data-a="pg" data-v="${k}"`:`data-a="${k}"`} class="${S.tab===k?"on":""}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></button>`}).join("");
+const pagePre=()=>PILL.includes(S.tab)?`<button class="chip" data-a="back" style="margin:0 0 12px">‹ Retour</button>`:"";
+function rew(){pack();const X=totalXP(),L=lvlInfo(X),e=curY(),p=Math.min(100,(X-L.lo)/(L.hi-L.lo)*100),N=lvlInfo(L.hi);
+  return hdr("Missions")+`<div class="card hero" style="display:block;text-align:center;padding:14px"><div style="font-size:44px;line-height:1.1">${L.av||`<span class="avn big">${L.lvl}</span>`}</div><b style="font-size:18px">Niveau ${L.lvl} · ${L.title}</b><div class="track" style="background:rgba(255,255,255,.25);margin:10px 0 6px"><div class="fill" style="width:${p}%;background:var(--sun)"></div></div><p style="margin:0;font-size:14px">${X} XP · encore ${L.hi-X} pour devenir ${N.title}</p></div>`+missionsHtml(e)}
+function bdgPage(){const B=badges(),n=B.filter(b=>b.on).length;
+  return `<div class="top"><h1>Badges · ${n}/${B.length}</h1></div><div class="tiles">${B.map(b=>`<div class="tile" style=""><span class="e" style="${b.on?"":"filter:grayscale(1)"}">${medal(b)}</span><b style="font-size:16px">${b.l}</b><small>${b.d}</small><span class="bxp ${b.on?"on":""}">${b.on?"+"+BXP[b.id]+" XP gagnés":"+"+BXP[b.id]+" XP"}</span></div>`).join("")}</div>
+  <h2>Comment gagner des XP ?</h2><div class="card"><ul class="plan" style="margin:0"><li>+5 par note ajoutée</li><li>+15 si la note atteint ton objectif, ou +5 si elle est ≥ 10</li><li>+10 pour une note ≥ 16</li><li>+10 si tu fais mieux que ta note précédente dans la matière</li><li>Badges : +10 à +50 XP chacun, affichés sous la médaille</li><li>Missions : +20 à +50 XP, doublés si tu relèves la mission avant de l’accomplir. Les missions spéciales ne rapportent que si tu les relèves</li></ul></div>`}
+function rwdPage(){pack();const L=lvlInfo(totalXP()),e=curY(),R=RW(),cur=R.t==="gen"?semData(e,S.sem).gen:L.lvl,ok=cur!=null&&cur>=R.v,st=R.t==="gen"?0.5:1;
+  return `<div class="top"><h1>Ma récompense</h1>${seg()}</div><div class="card"><p class="mute" style="margin:0">À choisir avec tes parents.</p><label for="rw-t">Ce que je veux gagner</label><input id="rw-t" data-t="rwtxt" maxlength="60" placeholder="Une sortie ciné, un jeu…" value="${esc(R.txt)}"><label>Je la débloque quand…</label><div><button class="chip ${R.t==="gen"?"on":""}" data-a="rwt" data-v="gen">ma moyenne atteint</button><button class="chip ${R.t==="lvl"?"on":""}" data-a="rwt" data-v="lvl">j’atteins le niveau</button></div><div class="row"><span class="mute">${R.t==="gen"?"Moyenne du "+PW()+" "+S.sem:"Niveau"}</span><div class="step l" role="group"><button data-a="rwv" data-v="${-st}" aria-label="Baisser">−</button><span>${R.t==="gen"?f(R.v):R.v}</span><button data-a="rwv" data-v="${st}" aria-label="Monter">+</button></div></div><div class="track" style="margin-top:14px"><div class="fill" style="width:${cur==null?0:Math.min(100,cur/R.v*100)}%;background:var(--${ok?"good":"hero"})"></div></div><p class="${ok?"good":"mute"}" style="margin:6px 0 0">${ok?"Débloquée ! Va la réclamer"+(R.txt?" : "+esc(R.txt):"")+".":cur==null?"Ajoute des notes pour suivre ta progression.":R.txt?"Plus que "+(R.t==="gen"?f(R.v-cur)+" pt":(R.v-cur)+" niveau(x)")+" pour : "+esc(R.txt):"Écris ta récompense pour démarrer."}</p></div>`}
+function setPage(){return `<div class="top"><h1>Réglages</h1></div><div class="card"><label for="s-n" style="margin-top:0">Ton prénom</label><input id="s-n" data-t="nm" maxlength="30" value="${esc(S.name||"")}" autocomplete="off"><div class="sub" style="margin-top:14px"><span class="mute">Classe</span><b>${esc(LN(S.lvl)||"–")}</b></div><div class="sub" style="margin-top:8px"><span class="mute">Année scolaire</span><b>${esc(curLabel())}</b></div></div><div class="card"><b>Découpage de l’année</b><p class="mute" style="margin:4px 0 10px">Selon ton école : 2 semestres ou 3 trimestres.</p><button class="chip ${NP()===2?"on":""}" data-a="per" data-v="2">2 semestres</button><button class="chip ${NP()===3?"on":""}" data-a="per" data-v="3">3 trimestres</button></div><button class="btn alt" style="text-align:left" data-a="par">Mon parcours</button><button class="btn alt" style="text-align:left" data-a="yrs">Mes années scolaires</button><button class="btn alt" style="text-align:left" data-a="imp">Importer depuis Pronote</button>`}
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.t==="nm"){S.name=e.target.value.trim().slice(0,30);save();render()}});
+/* ---- pages liées aux pastilles par onglet ---- */
+function bdgPage(){const B=badges(),n=B.filter(b=>b.on).length;
+  return `<div class="top"><h1>Badges · ${n}/${B.length}</h1></div><div class="tiles">${B.map(b=>`<div class="tile" style=""><span class="e" style="${b.on?"":"filter:grayscale(1)"}">${medal(b)}</span><b style="font-size:16px">${b.l}</b><small>${b.d}</small><span class="bxp ${b.on?"on":""}">${b.on?"+"+BXP[b.id]+" XP gagnés":"+"+BXP[b.id]+" XP"}</span></div>`).join("")}</div>`}
+function xpPage(){return `<div class="top"><h1>Gagner des XP</h1></div><div class="card"><ul class="plan" style="margin:0"><li>+5 par note ajoutée</li><li>+15 si la note atteint ton objectif, ou +5 si elle est ≥ 10</li><li>+10 pour une note ≥ 16</li><li>+10 si tu fais mieux que ta note précédente dans la matière</li><li>Badges : +10 à +50 XP chacun, affichés sous la médaille</li><li>Missions : +20 à +50 XP, doublés si tu relèves la mission avant de l’accomplir. Les missions spéciales ne rapportent que si tu les relèves</li></ul></div>`}
+function cvPage(){const cv=curves();return `<div class="top"><h1>Courbes par matière</h1>${seg()}</div>`+(cv?cv.replace('<h2>Courbes par matière</h2>',""):`<div class="card empty"><p class="mute">Ajoute au moins 2 notes dans ce semestre pour voir les courbes.</p></div>`)}
+function mstPage(){const k=K();return `<div class="top"><h1>Plus de chiffres</h1>${seg()}</div>`+(k?tiles(k,["sem","st","upc","gap","best","worst","reg","pos"]):empty())}
+function stat(){const k=K();let h=hdr("Tes stats");if(!k)return h+empty();
+  h+=tiles(k,["goal","cls","tr","up","top","low"]);const ser=series(S.sem);
+  if(ser.length>1){const w=300,H=120,mn=Math.min(...ser,S.goal)-1,mx=Math.max(...ser,S.goal)+1,X=i=>8+i*(w-16)/(ser.length-1),Y=v=>H-10-(v-mn)/(mx-mn)*(H-20);
+    h+=`<h2>Ta moyenne au fil des notes</h2><div class="card"><svg viewBox="0 0 ${w} ${H}" width="100%" role="img" aria-label="Courbe de la moyenne générale"><line x1="0" x2="${w}" y1="${Y(S.goal)}" y2="${Y(S.goal)}" stroke="var(--mute)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--hero)" stroke-width="3.5" stroke-linejoin="round" points="${ser.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>${ser.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="var(--sun)" stroke="var(--hero)" stroke-width="2"/>`).join("")}</svg><div class="legend"><span>Une étape = une note ajoutée</span><span>Pointillés : ton objectif</span></div></div>`}
+  return h}
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.i==="sl"){S.simN=+e.target.value;document.getElementById("sv").textContent=f(S.simN);document.getElementById("pv").innerHTML=pv();save()}});
+/* ---- identité : logo, mascotte Capi, médailles ---- */
+const NAVI={reg:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',subj:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',rew:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',stat:'<path d="M5 20V10M12 20V4M19 20v-7"/>'};
+function logo(s){s=s||32;return `<svg class="mascot" width="${s}" height="${s}" viewBox="0 0 48 48" role="img" aria-label="Capi"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b7285"/><stop offset="1" stop-color="#0c3b52"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgg)"/><circle cx="24" cy="24" r="14" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2.6"/><path d="M24 7v4M24 37v4M7 24h4M37 24h4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M32 16 27 27 16 32 21 21Z" fill="#ffc531"/><circle cx="24" cy="24" r="2" fill="#0c3b52"/></svg>`}
+function mascot(mood,size,lvl){mood=mood||"happy";size=size||64;lvl=lvl||0;const K="#0c2a3f",beam=mood==="cheer"||lvl>=5;
+ const eyes=mood==="cheer"?`<path d="M39.5 58Q43 53 46.5 58M53.5 58Q57 53 60.5 58" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`:mood==="calm"?`<path d="M39.5 56Q43 60 46.5 56M53.5 56Q57 60 60.5 56" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`:`<circle cx="43" cy="57" r="3.3" fill="${K}"/><circle cx="57" cy="57" r="3.3" fill="${K}"/><circle cx="44.1" cy="55.9" r="1" fill="#fff"/><circle cx="58.1" cy="55.9" r="1" fill="#fff"/>`;
+ const mouth=mood==="cheer"?`<path d="M44 64Q50 75 56 64Z" fill="${K}"/>`:mood==="calm"?`<path d="M46 66Q50 68.6 54 66" fill="none" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M44 65Q50 71 56 65" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
+ return `<svg class="mascot" width="${size}" height="${Math.round(size*1.2)}" viewBox="0 0 100 120" role="img" aria-label="Capi, la mascotte" style="overflow:visible">
+ ${beam?`<path d="M40 30 2 17V43Z" fill="#ffc531" opacity=".3"/><path d="M60 30 98 17V43Z" fill="#ffc531" opacity=".3"/>`:""}
+ ${mood==="cheer"?`<path d="M12 4v10M7 9h10M90 2v8M86 6h8" stroke="#ffc531" stroke-width="2.6" stroke-linecap="round"/>`:""}
+ <path d="M14 113q9-9 18 0t18 0 18 0 18 0" fill="none" stroke="#34b6c4" stroke-width="4.5" stroke-linecap="round"/>
+ <path d="M32 108 37 44H63L68 108Z" fill="#f6fbfc"/><path d="M34.03 82H65.97L66.91 94H33.09Z" fill="#0b7285"/>
+ <path d="M32 108 37 44H63L68 108Z" fill="none" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>
+ <rect x="30" y="38" width="40" height="7" rx="3.5" fill="${K}"/>
+ <rect x="39" y="22" width="22" height="17" rx="4" fill="#ffc531" stroke="${K}" stroke-width="3"/><circle cx="50" cy="30.5" r="4" fill="#fff" opacity=".85"/>
+ <path d="M36 23 50 8 64 23Z" fill="#0b7285" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>
+ ${lvl>=10?`<path d="M42 9l2.5-7 5.5 4 5.5-4 2.5 7Z" fill="#ffc531" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`:`<circle cx="50" cy="6" r="3" fill="${K}"/>`}
+ <circle cx="38.8" cy="63" r="3" fill="#ff9aa2" opacity=".7"/><circle cx="61.2" cy="63" r="3" fill="#ff9aa2" opacity=".7"/>${eyes}${mouth}</svg>`}
+const TN=["Mousse","Matelot","Timonier","Navigateur","Second","Capitaine","Commandant","Amiral","Maître des mers","Légende"];
+function lvlInfo(x){let L=1;while(x>=25*L*(L+1))L++;return{lvl:L,lo:25*(L-1)*L,hi:25*L*(L+1),title:TN[Math.min(L-1,TN.length-1)],av:`<span class="av">${mascot(L>=5?"cheer":"happy",100,L)}</span>`}}
+const GL={n1:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',n10:NAVI.subj,n50:'<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>',obj:NAVI.rew,b16:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',b20:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5"/>',s3:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',s5:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',jmp:'<path d="M12 20V5M6 11l6-6 6 6"/>',cln:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',bcl:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',ply:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',prg:'<path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/>',yrs:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',l5:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M6 12h12M5 16a7 7 0 0 0 14 0"/>',l10:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>'};
+function medal(b){return `<span class="medal ${b.on?"":"off"}"><svg viewBox="0 0 24 24" aria-hidden="true">${GL[b.id]||GL.b16}</svg></span>`}
+function confetti(){if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="conf";w.setAttribute("aria-hidden","true");const C=["#ffc531","#0b7285","#5fd3df","#ff8a5c","#ffffff"];for(let i=0;i<26;i++){const x=document.createElement("span");x.style.left=Math.random()*100+"%";x.style.background=C[i%5];x.style.animationDelay=Math.random()*.5+"s";w.appendChild(x)}document.body.appendChild(w);setTimeout(()=>w.remove(),2600)}
+function brandHdr(k){const nm=esc(S.name||"toi"),ok=k&&k.gen>=S.goal;return `<div class="brand">${logo(34)}<span class="wm"><b>Capi</b><small>pour garder le cap</small></span>${seg()}</div><div class="greet">${mascot(ok?"cheer":"happy",58,lvlInfo(totalXP()).lvl)}<div><h1>Bonjour ${nm}</h1><p class="mute">${k?(ok?"Cap atteint, bravo !":"On garde le cap."):"Prêt à prendre le cap ?"}</p></div></div>${profTags()}`}
+function profTags(){const t=[];if(S.lvl)t.push(`<b>${esc(LN(S.lvl))}</b>`);if(S.fil==="gen")t.push("Générale");else if(S.fil==="tech")t.push("Techno"+(S.ser?" "+esc(S.ser):""));(S.spe||[]).forEach(x=>t.push(esc(x)));(S.opts||[]).forEach(x=>t.push(esc(x)));return t.length?`<div class="ptags">${t.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
+
+function adviceHtml(k){const T=S.goal,N=k.sorted.length,gap=T-k.gen,tips=[];
+ const own=k.sorted.filter(o=>o.avg<o.goal),pool=own.length?own:k.sorted.filter(o=>o.avg<T).map(o=>({...o,goal:T})),low=pool.slice().sort((a,b)=>(b.goal-b.avg)-(a.goal-a.avg)),
+  pl=o=>plan(o)[0].replace(/^Pour atteindre [\d,]+ : il/,"Il"),nm=o=>`<b>${esc(o.subj)}</b> (moyenne ${f(o.avg)}, objectif ${f(o.goal)})`;
+ if(gap<=0){const m=k.sorted[k.sorted.length-1];tips.push(`<b>Objectif atteint, bravo.</b> Tu as ${f(k.gen-T)} pt de marge sur ta moyenne générale.`);
+  if(m&&m.avg<m.goal)tips.push(`Pour sécuriser : ${nm(m)}, ta matière la plus fragile. ${pl(m)}`);else tips.push("Toutes tes matières sont au niveau de leur objectif : garde ce rythme.");
+  tips.push(`Tu peux viser plus haut : passe ton objectif général à ${f(T+0.1)} avec le bouton + de la carte ci-dessus.`)}
+ else{low.slice(0,2).forEach(o=>tips.push(`${nm(o)} : ${pl(o)}`));
+  const top=low.slice(0,2),g=top.reduce((a,o)=>a+(o.goal-o.avg),0)/N,names=top.map(o=>"<b>"+esc(o.subj)+"</b>").join(" et "),one=top.length===1;
+  if(top.length)tips.push(g>=gap?`Si ${names} ${one?"atteint":"atteignent"} ${one?"son":"leur"} objectif, ta moyenne générale gagne environ ${f(g)} pt : <b>c’est assez pour atteindre ${f(T)}</b>.`:`Si ${names} ${one?"atteint":"atteignent"} ${one?"son":"leur"} objectif, ta moyenne générale gagne environ ${f(g)} pt. Il t’en faut ${f(gap)} pour atteindre ${f(T)} : le reste viendra des autres matières.`);
+  if(tips.length<2){const b=k.sorted[0];tips.push(`Tu es à ${f(gap)} pt de l’objectif : garde tes points forts (<b>${esc(b.subj)}</b>, ${f(b.avg)}) et ne lâche rien sur les prochains contrôles.`)}}
+ return `<h2>Pour atteindre ${f(T)} de moyenne générale</h2><div class="card adv">${tips.slice(0,3).map((t,i)=>`<div class="ad"><i>${i+1}</i><p>${t}</p></div>`).join("")}<button class="x" style="font-size:14px;padding:6px 0 0;color:var(--acc)" data-a="tab" data-v="subj">Voir le détail par matière ›</button></div>`}
+function repart(){const st=stats(CV()),T=S.goal,N=st.length;if(!N)return null;const gen=mean(st.map(o=>o.avg)),cap=st.map(o=>Math.max(0,Math.min(4,20-o.avg))),wt=st.map((o,i)=>cap[i]*(o.avg<T?2:1)),g=st.map(()=>0);let rem=Math.max(0,(T-gen)*N);
+ for(let it=0;it<12&&rem>0.001;it++){let ws=0;st.forEach((o,i)=>{if(g[i]<cap[i])ws+=wt[i]});if(!ws)break;let used=0;st.forEach((o,i)=>{if(g[i]<cap[i]){const a=Math.min(cap[i]-g[i],rem*wt[i]/ws);g[i]+=a;used+=a}});rem-=used}
+ const rows=st.map((o,i)=>({subj:o.subj,avg:o.avg,t:Math.min(20,Math.ceil((o.avg+g[i])*2-1e-9)/2)})).sort((a,b)=>(b.t-b.avg)-(a.t-a.avg));
+ return{rows,gen,newGen:mean(rows.map(x=>x.t)),max:mean(st.map((o,i)=>o.avg+cap[i])),ok:rem<=0.001,done:gen>=T}}
+function repCard(){const R=repart();if(!R||R.done)return"";const open=S.repOpen;
+ return `<div class="card rep"><button class="tg2" style="border:0;margin:0;padding:2px 0" data-a="trep" aria-expanded="${open}"><span>Moyennes à viser pour atteindre ${f(S.goal)}</span><span aria-hidden="true">${open?"▴":"▾"}</span></button>`+(open?`<p class="mute" style="margin:6px 0 4px">Une répartition réaliste : on demande le plus d’efforts là où tu as le plus de marge.</p>${R.rows.filter(x=>x.t>x.avg).map(x=>`<div class="rr"><b>${esc(x.subj)}</b><span class="mute">${f(x.avg)}</span><span aria-hidden="true">→</span><b class="good">${f(x.t)}</b><em>+${f(x.t-x.avg)}</em></div>`).join("")}`+(R.ok?`<p style="margin:10px 0 0;font-size:14px">Si tu atteins ces moyennes, ta moyenne générale passe à <b>${f(R.newGen)}</b>.</p>`:`<p class="bad" style="margin:10px 0 0;font-size:14px">Même en gagnant 4 points partout, tu ne dépasserais pas <b>${f(R.max)}</b>. Baisse un peu ton objectif général (essaie ${f(Math.floor(R.max*2)/2)}).</p>`)+`<button class="btn" data-a="rapp">Les utiliser comme objectifs par matière</button>`:"")+`</div>`}
+function gcol(v){const h=Math.round(130*Math.max(0,Math.min(1,(v-10)/6)));return `hsl(${h} 72% var(--gl))`}
+(function(){let tm=null,iv=null,rep=false;const sel=b=>`[data-a="${b.dataset.a}"]${b.dataset.s?`[data-s="${CSS.escape(b.dataset.s)}"]`:""}[data-v="${b.dataset.v}"]`;
+ const stop=()=>{clearTimeout(tm);clearInterval(iv);tm=iv=null};
+ document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest('button[data-a="goal"],button[data-a="sgoal"]');if(!b)return;rep=false;const q=sel(b);tm=setTimeout(()=>{rep=true;iv=setInterval(()=>{const x=document.querySelector(q);if(x)x.click()},110)},450)});
+ ["pointerup","pointercancel","pointerleave"].forEach(t=>document.addEventListener(t,stop,true));
+ document.addEventListener("click",e=>{if(rep&&e.target.closest&&e.target.closest('button[data-a="goal"],button[data-a="sgoal"]')&&e.isTrusted){rep=false;e.stopImmediatePropagation();e.preventDefault()}},true);
+ document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".step"))e.preventDefault()})})();
+function trendCard(){const ser=series(CV()),gl=S.grades.filter(g=>CV()===0||g.sem===CV()),n=ser.length;if(n<2)return"";const W=320,H=210,L=36,R=14,T=22,B=34,lo=Math.min(...ser,S.goal),hi=Math.max(...ser,S.goal),st=(hi-lo)>8?2:1,mn=Math.max(0,Math.floor((lo-.3)/st)*st),mx=Math.min(20,Math.max(mn+st*2,Math.ceil((hi+.3)/st)*st));
+ const X=i=>L+i*(W-L-R)/(n-1),Y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B),yt=[];for(let v=mn;v<=mx+1e-9;v+=st)yt.push(v);const sx=n<=10?1:Math.ceil(n/8);
+ const pts=ser.map((v,i)=>X(i)+","+Y(v)).join(" "),area=`M${X(0)},${Y(ser[0])} `+ser.map((v,i)=>"L"+X(i)+","+Y(v)).join(" ")+` L${X(n-1)},${H-B} L${X(0)},${H-B}Z`,last=ser[n-1],d=last-ser[0];
+ return `<div class="card trend" style="position:relative"><div class="sub"><b>Évolution de ta moyenne</b><b class="${d>=0?"good":"bad"}" style="font-size:15px">${d>=0?"+":"−"}${f(Math.abs(d))} pt</b></div><p class="mute" style="margin:2px 0 6px;font-size:12.5px">Ta moyenne générale à chaque nouvelle note · ${CV()===0?"toute l’année":PW()+" "+S.sem}</p>
+ <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Courbe de la moyenne générale : de ${f(ser[0])} à ${f(last)}"><defs><linearGradient id="tga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+ ${yt.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)" stroke-width="1"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`).join("")}
+ ${ser.map((v,i)=>i%sx===0||i===n-1?`<text x="${X(i)}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="var(--mute)">${i+1}</text>`:"").join("")}
+ <text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle" font-size="10.5" fill="var(--mute)">Tes notes, de la plus ancienne (1) à la plus récente</text>
+ <line x1="${L}" x2="${W-R}" y1="${Y(S.goal)}" y2="${Y(S.goal)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(S.goal)-5}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">Objectif ${f(S.goal)}</text>
+ <path d="${area}" fill="url(#tga)"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ ${ser.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===n-1?6:4}" fill="${gcol(v)}" stroke="var(--card)" stroke-width="2"/>`).join("")}
+ ${ser.map((v,i)=>{const g=gl[i]||{};return `<circle class="tp" cx="${X(i)}" cy="${Y(v)}" r="14" fill="transparent" data-x="${(X(i)/W*100).toFixed(2)}" data-y="${(Y(v)/H*100).toFixed(2)}" data-t="${esc((g.subj||"Note")+" · "+f(g.note)+"/20"+((g.coef||1)!==1?" (coef "+g.coef+")":""))}" data-m="${esc("Moyenne : "+f(v))}"/>`}).join("")}
+ <text x="${Math.min(X(n-1),W-R-10)}" y="${Y(last)<T+16?Y(last)+22:Y(last)-11}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${f(last)}</text></svg><div class="ttip" role="status" aria-live="polite" hidden></div></div>`}
+function streakCard(){const g=S.grades.filter(x=>x.cl!=null).sort((a,b)=>a.sem-b.sem);if(!g.length)return"";const up=g.map(x=>x.note>x.cl);let cur=0,best=0,run=0;up.forEach(u=>{run=u?run+1:0;best=Math.max(best,run)});for(let i=up.length-1;i>=0&&up[i];i--)cur++;
+ const dots=g.slice(-7).map((x,i,a)=>`<i class="dt ${x.note>x.cl?"up":"dn"}" title="${f(x.note)} contre ${f(x.cl)} pour la classe"></i>`).join("");
+ return `<div class="card strk ${cur?"on":""}"><span class="sf"><svg viewBox="0 0 24 24" aria-hidden="true">${GL.s3}</svg></span><div class="st"><b>${cur?cur+" note"+(cur>1?"s":"")+" d’affilée":"Série à relancer"}</b><span class="mute">${cur?"au-dessus de la classe":"Bats la classe à ta prochaine note"}${best>cur?" · record "+best:""}</span></div><span class="dts" aria-label="Tes dernières notes face à la classe">${dots}</span></div>`}
+/* ---- périodes ---- */
+function NP(){return S.per===3?3:2}
+function PW(){return NP()===3?"trimestre":"semestre"}
+function PC(){return NP()===3?"T":"S"}
+function PLIST(){return NP()===3?[1,2,3]:[1,2]}
+function OP(){return S.sem>1?S.sem-1:2}
+/* ---- v18 : accueil, notes, missions ---- */
+function missionHome(){pack();const e=curY(),ms=missions(e,S.sem);if(!ms.length)return"";const act=ms.filter(m=>m.acc&&!m.done),off=offers(ms);let h="";
+ if(act.length)h+=`<h2>Mes missions · ${act.length}</h2>`+act.slice(0,3).map(m=>mCard(m,"act")).join("");
+ else if(off[0])h+=`<h2>Ta mission</h2>`+mCard(off[0],"off");
+ else h+=`<h2>Ta mission</h2><div class="card"><b>Toutes les missions du moment sont faites</b><p class="mute" style="margin:6px 0 0">Ajoute de nouvelles notes pour en débloquer.</p></div>`;
+ return h+`<button class="x" style="font-size:14px;padding:2px 0 8px;color:var(--acc)" data-a="tab" data-v="rew">${act.length>3?"+"+(act.length-3)+" en cours · ":""}Toutes les missions${off.length?" · "+off.length+" à relever":""} ›</button>`}
+function kpiHero(k){const ok=k.gen>=S.goal,cs=k.st.filter(o=>o.cl!=null),cl=cs.length?mean(cs.map(o=>o.cl)):null;
+ return `<div class="card hero kpi"><div class="kl">Moyenne générale · ${CV()===0?"année en cours":PW()+" "+S.sem}</div><div class="kn"><b>${f(k.gen)}</b><span>/20</span><em class="${ok?"ok":""}">${ok?"Objectif atteint":"Il manque "+f(S.goal-k.gen)+" pt"}</em></div>
+ <div class="gb"><span class="gl" style="left:clamp(16%,${S.goal*5}%,84%)">Mon objectif ${f(S.goal)}</span><div class="gf" style="width:${Math.min(100,k.gen*5)}%"></div><i class="gt" style="left:calc(${Math.min(100,S.goal*5)}% - 1.5px)"></i>${cl!=null?`<i class="hd" style="left:${Math.min(100,cl*5)}%"></i>`:""}</div>
+ <div class="gs"><span>0</span><span>20</span></div>
+ <div class="kf"><span>Changer mon objectif</span><div class="step" role="group" aria-label="Objectif"><button data-a="goal" data-v="-0.1" aria-label="Baisser l’objectif">−</button><span>${f(S.goal)}</span><button data-a="goal" data-v="0.1" aria-label="Monter l’objectif">+</button></div></div>
+ ${cl!=null?`<div class="kc"><i class="hdl"></i> Moyenne de la classe : <b>${f(cl)}</b> · tu es ${k.gen>=cl?"au-dessus":"en dessous"} (${k.gen>=cl?"+":"−"}${f(Math.abs(k.gen-cl))})</div>`:""}</div>`}
+function subj(){const k=K();let h=hdr("Tes moyennes");if(!k)return h+empty();h+=repCard();
+ k.sorted.slice().forEach(o=>{const open=S.openSub===o.subj,c=col(o),ok=o.avg>=o.goal,mine=S.grades.map((x,i)=>({x,i})).filter(({x})=>(CV()===0||x.sem===CV())&&x.subj===o.subj),W=mine.reduce((a,{x})=>a+x.coef,0);
+  h+=`<div class="card sc"><div class="sh"><b class="sn">${esc(o.subj)}</b><span class="sa" style="color:${gcol(o.avg)}"><em>Ma moyenne</em>${f(o.avg)}<small>/20</small></span></div>
+  <div class="gz2"><div class="gtr"><div class="gfl" style="width:${Math.min(100,o.avg*5)}%;background:${gcol(o.avg)}"></div></div><i class="gl1" style="left:${Math.min(100,o.goal*5)}%"></i><span class="tg1" style="left:${Math.min(78,Math.max(22,o.goal*5))}%">Mon objectif ${f(o.goal)}</span>${o.cl!=null?`<i class="gl2" style="left:${Math.min(100,o.cl*5)}%"></i><i class="gd2" style="left:${Math.min(100,o.cl*5)}%"></i><span class="tg2c" style="left:${Math.min(78,Math.max(22,o.cl*5))}%">Moy. classe ${f(o.cl)}</span>`:""}</div>
+  <div class="sl"><span class="og">Mon objectif<span class="step l" role="group" aria-label="Objectif de ${esc(o.subj)}"><button data-a="sgoal" data-s="${esc(o.subj)}" data-v="-0.1" aria-label="Baisser l’objectif">−</button><span>${f(o.goal)}</span><button data-a="sgoal" data-s="${esc(o.subj)}" data-v="0.1" aria-label="Monter l’objectif">+</button></span></span><b style="color:${gcol(o.avg)}">${ok?"Objectif atteint":"Il manque "+f(o.goal-o.avg)+" pt"}</b></div>
+  <button class="tg2" data-a="tsub" data-v="${esc(o.subj)}" aria-expanded="${open}"><span>${mine.length} note${mine.length>1?"s":""} · coef total ${f(W,W%1?1:0)}</span><span aria-hidden="true">${open?"▴":"▾"}</span></button>`;
+  if(open)h+=`<div class="nl"><div class="nh"><span>Note</span><span>Coef</span><span></span></div>${mine.map(({x,i})=>`<div class="nr"><span class="nn">${f(x.note)}<small>/20</small>${x.sur&&x.sur!==20?`<em>saisie ${nf(x.raw)}/${x.sur}</em>`:""}${CV()===0?`<em>${PC()}${x.sem}</em>`:""}</span><span class="nc">× ${f(x.coef,x.coef%1?1:0)}</span><button class="x" data-a="del" data-v="${i}" aria-label="Supprimer cette note">✕</button></div>`).join("")}</div>
+   <ul class="plan">${plan(o).map(t=>`<li>${t}</li>`).join("")}</ul>`;
+  h+=`</div>`});
+ return h}
+
+const GN={trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>',rebound:'<path d="M4 7v6h6"/><path d="M4 13a8 8 0 1 1 3 6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M12 9v11M4 13.5h16M12 9C10 5 6.5 6 7.5 8.5 8.3 10 12 9 12 9Zm0 0c2-4 5.5-3 4.5-.5C15.7 10 12 9 12 9Z"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'};
+Object.assign(GL,{n25:GL.n10,n100:GL.n50,b14:GL.b16,b18:GL.b16,av10:GN.check,av12:GN.trophy,av15:GN.trophy,av16:GN.trophy,s8:GL.s5,sb16:GL.ply,sb18:GL.ply,hi5:GL.b16,hi10:GL.b16,cl3:GL.bcl,cl5:GL.bcl,top1:GN.spark,top3:GN.spark,rbd:GN.rebound,grn:GN.check,sgl:GL.obj,per3:GL.yrs,sj6:GL.n50,gc:GL.s5,ms1:GL.obj,ms5:GL.obj,ms15:GL.obj,l3:GL.l5,l7:GL.l5,l15:GL.l10,y3:GL.yrs,rw:GN.gift,sf:GL.cln,rg8:GL.cln});
+Object.assign(BXP,{n25:10,n100:50,b14:10,b18:25,av10:10,av12:25,av15:50,av16:50,s8:50,sb16:25,sb18:50,hi5:25,hi10:50,cl3:10,cl5:25,top1:25,top3:50,rbd:25,grn:50,sgl:10,per3:25,sj6:10,gc:25,ms1:10,ms5:25,ms15:50,l3:10,l7:25,l15:50,y3:50,rw:10,sf:25,rg8:50});
+function CV(){return S.yv&&["home","subj","stat"].includes(S.tab)?0:S.sem}
+function krow(v,l){return `<div class="kr"><span class="kv">${v}</span><span class="kt">${l}</span></div>`}
+function stat(){const k=K();let h=hdr("Tes stats");if(!k)return h+empty();const T=k.T,N=k.st.length,gen=k.gen,gap=S.goal-gen,tr=k.notes.length>=4?mean(k.notes.slice(-3))-mean(k.notes.slice(0,-3)):null;
+ const trT=tr==null?"":tr>0.3?"Tes dernières notes sont <b>meilleures</b> que les précédentes : tu progresses.":tr<-0.3?"Tes dernières notes sont <b>plus basses</b> que les précédentes : reste attentif.":"Tes dernières notes sont <b>stables</b>.";
+ h+=`<div class="card vd"><b>En résumé</b><p>Ta moyenne est de <b>${f(gen)}</b>, ${gap>0?"à <b>"+f(gap)+" pt</b> de ton objectif ("+f(S.goal)+")":"<b>au-dessus</b> de ton objectif ("+f(S.goal)+")"}. ${trT}</p></div>`;
+ h+=`<h2>Où tu en es</h2><div class="card kc2">${krow(T.goal.v,"ta moyenne par rapport à ton objectif de "+f(S.goal))}${krow(T.cls.v,T.cls.l)}${krow(T.up.v,"matières qui ont atteint leur objectif")}${T.upc.v==="–"?"":krow(T.upc.v,"matières où tu bats la classe")}${T.pos.v.includes("manquantes")?"":krow(T.pos.v,"ta place entre la plus basse et la plus haute moyenne de la classe")}${T.sem.v.includes("pas de données")?"":krow(T.sem.v,T.sem.l)}</div>`;
+ h+=`<h2>Ta dynamique</h2><div class="card kc2">${krow(T.tr.v,T.tr.l)}${krow(T.st.v,T.st.l)}${krow(T.reg.v,T.reg.l)}</div>`;
+ const so=k.sorted,hi=so[0],lo=so[so.length-1];
+ h+=`<h2>Tes records</h2><div class="card kc2">${krow(T.best.v,T.best.l)}${krow(T.worst.v,T.worst.l)}${krow(`<span style="color:${gcol(hi.avg)}">${f(hi.avg)}</span>`,"<b>"+esc(hi.subj)+"</b>, ta matière la plus forte")}${krow(`<span style="color:${gcol(lo.avg)}">${f(lo.avg)}</span>`,"<b>"+esc(lo.subj)+"</b>, ta matière à travailler")}</div>`;
+ const B=[["moins de 8",0,8],["8 à 10",8,10],["10 à 12",10,12],["12 à 14",12,14],["14 à 16",14,16],["16 et plus",16,21]].map(([l,a,b])=>({l,a,n:k.notes.filter(x=>x>=a&&x<b).length})),mx=Math.max(1,...B.map(x=>x.n));
+ h+=`<h2>Tes notes par tranche</h2><div class="card">${B.map(x=>`<div class="hb"><span>${x.l}</span><div class="track"><div class="fill" style="width:${x.n/mx*100}%;background:${gcol(Math.max(x.a,5)+1)}"></div></div><b>${x.n}</b></div>`).join("")}<p class="mute" style="margin:8px 0 0;font-size:12.5px">Nombre de notes dans chaque tranche, sur /20.</p></div>`;
+ return h}
+/* ---- comptes (prototype local), réglages, thème ---- */
+const AU={mode:"login"};let RCODE=null;
+const AK="cap-comptes",SK="cap-session",TK="cap-theme";
+const accs=()=>{try{return JSON.parse(localStorage.getItem(AK)||"[]")}catch(e){return[]}};
+const putAccs=a=>{try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}};
+const curUser=()=>SESS&&SESS.id?accs().find(u=>u.id===SESS.id)||null:null;
+const b64=u=>btoa(String.fromCharCode(...u)),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:150000},k,256)))}
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+function newCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=rnd(16);let c="";for(let i=0;i<16;i++){c+=A[b[i]%A.length];if(i%4===3&&i<15)c+="-"}return c}
+const normCode=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const hasLegacy=()=>{try{const r=JSON.parse(localStorage.getItem("cap-moyenne")||"null");return !!(r&&((r.grades&&r.grades.length)||(r.years||[]).some(y=>(y.grades||[]).length)))}catch(e){return false}};
+function applyTheme(){let t="auto";try{t=localStorage.getItem(TK)||"auto"}catch(e){}const de=document.documentElement;if(t==="auto")de.removeAttribute("data-theme");else de.setAttribute("data-theme",t)}
+function startSession(sess){SESS=sess;try{localStorage.setItem(SK,JSON.stringify(sess))}catch(e){}let d={};try{d=JSON.parse(localStorage.getItem(DK())||"{}")}catch(e){}S=Object.assign(S0(),d);S.tab="home";save()}
+function endSession(){try{save()}catch(e){}SESS=null;try{localStorage.removeItem(SK)}catch(e){}S=S0();AU.mode="login"}
+function authRender(){const a=document.getElementById("app");document.getElementById("nav").innerHTML="";document.getElementById("rail").innerHTML="";const fb=document.getElementById("fab");if(fb)fb.style.display="none";const m=AU.mode,mig=hasLegacy();
+ const tabs=m==="forgot"?"":`<div class="seg" role="group" aria-label="Connexion ou inscription" style="display:flex;margin:14px 0 4px"><button style="flex:1" data-a="aumode" data-v="login" class="${m==="login"?"on":""}">Connexion</button><button style="flex:1" data-a="aumode" data-v="signup" class="${m==="signup"?"on":""}">Créer un compte</button></div>`;
+ const pw=`<label class="ck sh"><input type="checkbox" data-a="aushow"> Afficher le mot de passe</label>`;
+ let f="";
+ if(m==="signup")f=`<label for="au-e">Adresse e-mail</label><input id="au-e" type="email" autocomplete="email" inputmode="email" placeholder="prenom@exemple.fr"><label for="au-p">Pseudo <span class="mute">(visible dans l’appli)</span></label><input id="au-p" maxlength="20" autocomplete="username" placeholder="Capitaine42"><label for="au-w">Mot de passe <span class="mute">(8 caractères minimum)</span></label><input id="au-w" class="pwf" type="password" autocomplete="new-password">${pw}<label class="ck"><input type="checkbox" id="au-ok"> J’ai 15 ans ou plus, ou un parent est d’accord</label>${mig?`<label class="ck"><input type="checkbox" id="au-mig" checked> Reprendre les notes déjà saisies sur cet appareil</label>`:""}<p class="bad" id="au-err" role="alert"></p><button class="btn" data-a="ausignup" data-prim>Créer mon compte</button>`;
+ else if(m==="forgot")f=`<h2 style="margin-top:18px">Mot de passe perdu</h2><p class="mute">Entre ton e-mail, ton code de secours (donné à la création du compte) et choisis un nouveau mot de passe.</p><label for="au-e">Adresse e-mail</label><input id="au-e" type="email" autocomplete="email" inputmode="email"><label for="au-c">Code de secours</label><input id="au-c" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"><label for="au-w">Nouveau mot de passe</label><input id="au-w" class="pwf" type="password" autocomplete="new-password">${pw}<p class="bad" id="au-err" role="alert"></p><button class="btn" data-a="aureset" data-prim>Changer mon mot de passe</button><button class="btn alt" data-a="aumode" data-v="login">Retour à la connexion</button>`;
+ else f=`<label for="au-i">Pseudo ou e-mail</label><input id="au-i" autocomplete="username" autocapitalize="none"><label for="au-w">Mot de passe</label><input id="au-w" class="pwf" type="password" autocomplete="current-password">${pw}<p class="bad" id="au-err" role="alert"></p><button class="btn" data-a="aulogin" data-prim>Me connecter</button><button class="x" style="display:block;margin:12px auto 0;font-size:14px;color:var(--acc)" data-a="aumode" data-v="forgot">Mot de passe perdu ?</button>`;
+ a.innerHTML=`<div class="au"><div style="text-align:center"><div style="display:flex;justify-content:center">${logo(46)}</div><h1 style="margin-top:10px">Capi</h1><p class="mute" style="margin:4px 0 0">Pour garder le cap, de la 6ème à la Terminale</p></div>${tabs}<div class="card" style="margin-top:12px">${f}</div><div class="au-or"><span>ou</span></div><button class="btn alt" style="margin-top:0" data-a="auguest">Continuer sans compte</button><p class="mute" style="text-align:center;font-size:12.5px;margin-top:12px">Les comptes sont pour l’instant enregistrés sur cet appareil. La synchronisation entre appareils arrive avec la version serveur.</p></div>`;
+ const o=document.getElementById("ov");if(o&&RCODE)o.innerHTML=rcSheet()}
+function rcSheet(){return `<div class="ov" data-a="auclose"><div class="sheet" role="dialog" aria-label="Code de secours"><div style="text-align:center">${mascot("cheer",64)}<h1 style="font-size:20px">Note ton code de secours</h1></div><p class="mute">Si tu perds ton mot de passe, ce code est le seul moyen de retrouver ton compte. Garde-le en lieu sûr (papier, parent). Il ne sera plus affiché.</p><div class="rcode">${esc(RCODE)}</div><button class="btn alt" data-a="aucopy">Copier le code</button><button class="btn" data-a="aurc">J’ai noté mon code</button></div></div>`}
+function regPage(){const u=curUser(),th=(()=>{try{return localStorage.getItem(TK)||"auto"}catch(e){return"auto"}})(),ch=(on,a,v,t)=>`<button class="chip ${on?"on":""}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`;
+ let h=`<div class="top"><h1>Réglages</h1></div><h2 style="margin-top:6px">Mon compte</h2>`;
+ h+=u?`<div class="card"><div class="acc"><span class="avt">${esc(u.pseudo[0].toUpperCase())}</span><div style="min-width:0"><b>${esc(u.pseudo)}</b><div class="mute" style="overflow:hidden;text-overflow:ellipsis">${esc(u.email)}</div></div></div><button class="btn alt" data-a="aupw">Changer mon mot de passe</button><button class="btn alt" data-a="aurcnew">Nouveau code de secours</button><button class="btn alt" data-a="aulogout">Me déconnecter</button><button class="x" style="display:block;margin:14px 0 0;font-size:14px" data-a="audel">Supprimer mon compte</button><p class="mute" style="font-size:12.5px;margin:10px 0 0">Compte enregistré sur cet appareil. La synchronisation entre appareils et l’envoi d’e-mails arriveront avec la version serveur.</p></div>`
+ :`<div class="card"><b>Tu utilises l’appli sans compte</b><p class="mute" style="margin:6px 0 0">Crée un compte pour retrouver tes notes avec ton pseudo et ton mot de passe.</p><button class="btn" data-a="aumode" data-v="signup" data-go>Créer un compte</button><button class="btn alt" data-a="aumode" data-v="login" data-go>Me connecter</button></div>`;
+ h+=`<h2>Mon profil</h2><div class="card"><label for="r-n" style="margin-top:0">Prénom affiché</label><input id="r-n" data-t="nm" maxlength="30" value="${esc(S.name||"")}" autocomplete="off"><div style="margin-top:14px;text-align:center"><span class="mute">Classe :</span> <b style="font-size:18px">${esc(LN(S.lvl)||"–")}</b></div><button class="btn alt" data-a="par">Mon parcours (classe, options…)</button><label>Découpage de l’année</label><div>${ch(NP()===2,"pper2","2","2 semestres")}${ch(NP()===3,"pper2","3","3 trimestres")}</div></div>`;
+ h+=`<h2>Apparence</h2><div class="card"><div>${ch(th==="auto","autheme","auto","Automatique")}${ch(th==="light","autheme","light","Clair")}${ch(th==="dark","autheme","dark","Sombre")}</div><p class="mute" style="margin:6px 0 0;font-size:12.5px">Automatique suit le réglage de ton téléphone.</p></div>`;
+ pack();h+=`<h2>Mes années scolaires</h2><p class="mute" style="margin:0 0 8px">Chaque année garde ses notes, ses objectifs et son parcours. Touche une année pour la consulter.</p>${yearsBody()}`;
+ return h}
+const needPw=()=>typeof crypto==="undefined"||!crypto.subtle;
+const setErr=t=>{const x=document.getElementById("au-err");if(x)x.textContent=t};
+const val=id=>{const x=document.getElementById(id);return x?x.value:""};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-a^=au],[data-a=pper2]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,ovl=document.getElementById("ov");
+ if(a==="auclose"){if(e.target===b&&!RCODE)ovl.innerHTML="";e.stopImmediatePropagation();return}
+ e.stopImmediatePropagation();
+ if(a==="aushow"){document.querySelectorAll(".pwf").forEach(i=>i.type=b.checked?"text":"password");return}
+ if(a==="pper2"){S.per=+v===3?3:2;if(S.sem>S.per)S.sem=S.per;save();render();return}
+ if(a==="autheme"){try{localStorage.setItem(TK,v)}catch(x){}applyTheme();render();return}
+ if(a==="aumode"){if(b.hasAttribute("data-go")&&SESS){try{save()}catch(x){}SESS=null;try{localStorage.removeItem(SK)}catch(x){}S=S0()}AU.mode=v;render();return}
+ if(a==="auguest"){startSession({guest:true});render();return}
+ if(a==="aucopy"){try{await navigator.clipboard.writeText(RCODE);toast("Code copié")}catch(x){toast("Copie impossible : note-le à la main")}return}
+ if(a==="aurc"){RCODE=null;ovl.innerHTML="";render();return}
+ if(a==="aulogout"){endSession();render();return}
+ if(a==="aurcnew"){const u=curUser();if(!u)return;if(needPw()){toast("Non disponible sur ce navigateur");return}const c=newCode(),rs=rnd(16);u.rsalt=b64(rs);u.rhash=await hashPw(normCode(c),rs);putAccs(accs().map(x=>x.id===u.id?u:x));RCODE=c;ovl.innerHTML=rcSheet();return}
+ if(a==="aupw"){ovl.innerHTML=`<div class="ov" data-a="auclose"><div class="sheet" role="dialog" aria-label="Changer le mot de passe"><h1 style="font-size:20px">Changer mon mot de passe</h1><label for="au-o">Mot de passe actuel</label><input id="au-o" class="pwf" type="password" autocomplete="current-password"><label for="au-w">Nouveau mot de passe <span class="mute">(8 caractères minimum)</span></label><input id="au-w" class="pwf" type="password" autocomplete="new-password"><label class="ck sh"><input type="checkbox" data-a="aushow"> Afficher</label><p class="bad" id="au-err" role="alert"></p><button class="btn" data-a="aupwok">Valider</button><button class="btn alt" data-a="auclose2">Annuler</button></div></div>`;return}
+ if(a==="auclose2"){ovl.innerHTML="";return}
+ if(a==="aupwok"){const u=curUser();if(!u)return;const nw=val("au-w");if(needPw())return setErr("Non disponible sur ce navigateur.");if(nw.length<8)return setErr("Le nouveau mot de passe doit faire 8 caractères minimum.");const h0=await hashPw(val("au-o"),unb64(u.salt));if(h0!==u.hash)return setErr("Mot de passe actuel incorrect.");const s=rnd(16);u.salt=b64(s);u.hash=await hashPw(nw,s);putAccs(accs().map(x=>x.id===u.id?u:x));ovl.innerHTML="";toast("Mot de passe modifié");return}
+ if(a==="audel"){ovl.innerHTML=`<div class="ov" data-a="auclose"><div class="sheet" role="dialog" aria-label="Supprimer mon compte"><h1 style="font-size:20px">Supprimer mon compte ?</h1><p>Ton compte et toutes tes notes, ton XP et tes badges seront supprimés définitivement de cet appareil.</p><label for="au-w">Mot de passe</label><input id="au-w" class="pwf" type="password" autocomplete="current-password"><p class="bad" id="au-err" role="alert"></p><button class="btn" style="background:var(--bad)" data-a="audelok">Supprimer définitivement</button><button class="btn alt" data-a="auclose2">Annuler</button></div></div>`;return}
+ if(a==="audelok"){const u=curUser();if(!u)return;if(needPw())return setErr("Non disponible sur ce navigateur.");if(await hashPw(val("au-w"),unb64(u.salt))!==u.hash)return setErr("Mot de passe incorrect.");try{localStorage.removeItem("cap-moyenne:"+u.id)}catch(x){}putAccs(accs().filter(x=>x.id!==u.id));ovl.innerHTML="";SESS=null;try{localStorage.removeItem(SK)}catch(x){}S=S0();AU.mode="login";render();return}
+ if(needPw()){setErr("Ce navigateur ne permet pas de créer ou d’utiliser un compte ici.");return}
+ try{
+ if(a==="ausignup"){const em=val("au-e").trim().toLowerCase(),ps=val("au-p").trim(),pw=val("au-w"),L=accs();
+  if(!emailOk(em))return setErr("Entre une adresse e-mail valide.");if(ps.length<3||ps.length>20||!/^[\p{L}\p{N}_.-]+$/u.test(ps))return setErr("Le pseudo fait 3 à 20 caractères (lettres, chiffres, _ . -).");
+  if(pw.length<8)return setErr("Le mot de passe doit faire 8 caractères minimum.");if(!document.getElementById("au-ok").checked)return setErr("Coche la case d’accord (15 ans ou accord d’un parent).");
+  if(L.some(u=>u.email===em))return setErr("Un compte existe déjà avec cet e-mail.");if(L.some(u=>u.pseudo.toLowerCase()===ps.toLowerCase()))return setErr("Ce pseudo est déjà pris.");
+  const id="u"+Date.now().toString(36)+b64(rnd(4)).replace(/[^A-Za-z0-9]/g,""),s=rnd(16),rs=rnd(16),code=newCode();
+  L.push({id,email:em,pseudo:ps,salt:b64(s),hash:await hashPw(pw,s),rsalt:b64(rs),rhash:await hashPw(normCode(code),rs),created:Date.now()});putAccs(L);
+  const mg=document.getElementById("au-mig");if(mg&&mg.checked){try{const old=localStorage.getItem("cap-moyenne");if(old)localStorage.setItem("cap-moyenne:"+id,old)}catch(x){}}
+  startSession({id});RCODE=code;render();document.getElementById("ov").innerHTML=rcSheet();return}
+ if(a==="aulogin"){const idn=val("au-i").trim().toLowerCase(),pw=val("au-w"),u=accs().find(x=>x.email===idn||x.pseudo.toLowerCase()===idn);
+  const ok=u?(await hashPw(pw,unb64(u.salt)))===u.hash:(await hashPw(pw,rnd(16)),false);
+  if(!ok){await new Promise(r=>setTimeout(r,500));return setErr("Pseudo, e-mail ou mot de passe incorrect.")}
+  startSession({id:u.id});render();return}
+ if(a==="aureset"){const em=val("au-e").trim().toLowerCase(),c=normCode(val("au-c")),pw=val("au-w"),u=accs().find(x=>x.email===em);
+  if(pw.length<8)return setErr("Le nouveau mot de passe doit faire 8 caractères minimum.");
+  const ok=u&&c&&(await hashPw(c,unb64(u.rsalt)))===u.rhash;if(!ok){await new Promise(r=>setTimeout(r,500));return setErr("E-mail ou code de secours incorrect.")}
+  const s=rnd(16),rs=rnd(16),code=newCode();u.salt=b64(s);u.hash=await hashPw(pw,s);u.rsalt=b64(rs);u.rhash=await hashPw(normCode(code),rs);putAccs(accs().map(x=>x.id===u.id?u:x));
+  startSession({id:u.id});RCODE=code;render();document.getElementById("ov").innerHTML=rcSheet();return}
+ }catch(x){{console.error(x);setErr("Une erreur est survenue. Réessaie.")}}
+},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest&&e.target.closest(".au")){const b=document.querySelector(".au [data-prim]");if(b)b.click()}});
+
+(function(){const hide=()=>document.querySelectorAll(".ttip").forEach(t=>t.hidden=true);
+function show(c){const card=c.closest(".trend"),t=card&&card.querySelector(".ttip");if(!t)return;const svg=c.ownerSVGElement.getBoundingClientRect(),cr=card.getBoundingClientRect();
+ t.innerHTML="<b>"+c.dataset.t+"</b>"+c.dataset.m;t.hidden=false;const w=t.offsetWidth,px=svg.left-cr.left+svg.width*c.dataset.x/100,py=svg.top-cr.top+svg.height*c.dataset.y/100;
+ t.style.left=Math.max(w/2+4,Math.min(cr.width-w/2-4,px))+"px";t.style.top=(py-12)+"px";if(py-12<t.offsetHeight){t.style.transform="translate(-50%,0)";t.style.top=(py+14)+"px"}else t.style.transform="translate(-50%,-100%)"}
+document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest(".tp");if(c)show(c)});
+document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest(".tp");if(c)show(c);else hide()});
+document.addEventListener("pointerout",e=>{if(e.pointerType==="mouse"&&e.target.closest&&e.target.closest(".tp"))hide()});
+})();
+applyTheme();
+render();
+</script>
+</body>
+</html>
