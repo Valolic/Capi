@@ -156,6 +156,7 @@ nav button{font-size:12px}
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f=(n,d=2)=>n==null||isNaN(n)?"–":(d===2&&Math.abs(n-Math.round(n))<1e-9?String(Math.round(n)):n.toFixed(d)).replace(".",",");
+const wt=g=>g.coef*(S.calc==="c"?1:(g.sur||20)/20);
 const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?null:x};
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const sg=v=>(v>=0?"+":"−")+f(Math.abs(v));
@@ -174,7 +175,7 @@ function switchYear(id){pack();const e=S.years.find(x=>x.id===id);if(!e)return;O
 function addYear(d){pack();const c=curY(),label=shiftY(c.label,d);let e=S.years.find(x=>x.label===label);
   if(!e){const i=LV.indexOf(c.lvl);e={id:"y"+Date.now(),label,lvl:i<0?"":LV[Math.max(0,Math.min(LV.length-1,i+d))],fil:c.fil||"",ser:c.ser||"",spe:[...(c.spe||[])],opts:[...(c.opts||[])],goal:c.goal||14,grades:[],sg:{},sim:[]};S.years.push(e);S.years.sort((a,b)=>a.label<b.label?-1:1)}
   switchYear(e.id)}
-function yAvg(e,s){const m={};(e.grades||[]).filter(g=>g.sem===s).forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0};o.W+=g.coef;o.T+=g.note*g.coef});return mean(Object.values(m).map(o=>o.T/o.W))}
+function yAvg(e,s){const m={};(e.grades||[]).filter(g=>g.sem===s).forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g)});return mean(Object.values(m).map(o=>o.T/o.W))}
 if(!S.years||!S.years.length){S.years=[{id:"y1",label:schoolYear()}];S.yid="y1"}
 function yearsBody(){return `${S.years.map(e=>`<div class="card yr" style="border-color:${e.id===S.yid?"var(--hero)":"var(--bd)"}"><button class="go" data-a="ysw" data-v="${esc(e.id)}"><div class="sub"><b>${esc(e.label)}</b><span class="mute">${e.lvl?"Classe de "+esc(LN(e.lvl)):"Classe non choisie"}${e.id===S.yid?" · affichée":""}</span></div><div class="mute">${PLIST().map(n=>PC()+n+" : "+f(yAvg(e,n))).join(" · ")} · ${(e.grades||[]).length} notes</div></button>${S.years.length>1?`<button class="rm" data-a="yq" data-v="${esc(e.id)}">Supprimer cette année</button>`:""}</div>`).join("")}<button class="btn" data-a="ynew" data-v="1">Passer à l’année suivante</button><button class="btn alt" data-a="ynew" data-v="-1">Ajouter une année passée</button>`}
 function yearsSheet(){pack();return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Mes années"><h1 style="font-size:20px">Mes années scolaires</h1><p class="mute">Chaque année garde ses notes, ses objectifs et son parcours. Touche une année pour la consulter.</p>${yearsBody()}<button class="btn alt" data-a="close">Fermer</button></div></div>`}
@@ -209,12 +210,12 @@ function parcours(){const l=S.lvl,max=l==="Tle"?2:3,ch=(on,a,v,t)=>`<button clas
 
 function stats(sem,extra){const m={};const GR=S.grades.concat(extra||[]);
   GR.filter(g=>sem===0||g.sem===sem).forEach(g=>{const o=m[g.subj]=m[g.subj]||{subj:g.subj,W:0,T:0,cW:0,cT:0,gs:[],pos:[]};
-    o.W+=g.coef;o.T+=g.note*g.coef;o.gs.push(g);
-    if(g.cl!=null){o.cW+=g.coef;o.cT+=g.cl*g.coef}
+    o.W+=wt(g);o.T+=g.note*wt(g);o.gs.push(g);
+    if(g.cl!=null){o.cW+=wt(g);o.cT+=g.cl*wt(g)}
     if(g.mn!=null&&g.mx!=null&&g.mx>g.mn)o.pos.push((g.note-g.mn)/(g.mx-g.mn))});
   return Object.values(m).map(o=>({...o,avg:o.T/o.W,cl:o.cW?o.cT/o.cW:null,goal:S.sg[o.subj]!=null?S.sg[o.subj]:S.goal}));}
 function series(sem){const acc={},out=[];
-  chrono(S.grades.filter(g=>sem===0||g.sem===sem)).forEach(g=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=g.coef;o.T+=g.note*g.coef;out.push(mean(Object.values(acc).map(v=>v.T/v.W)))});return out}
+  chrono(S.grades.filter(g=>sem===0||g.sem===sem)).forEach(g=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g);out.push(mean(Object.values(acc).map(v=>v.T/v.W)))});return out}
 function plan(o){const T=o.goal,L=[],need=n=>(T*(o.W+n)-o.T)/n;
   if(o.avg>=T)L.push(`Objectif atteint. Tu peux avoir ${f(Math.max(0,need(1)))}/20 au prochain contrôle (coef 1) sans repasser sous ${f(T)}.`);
   else{const x=need(1);
@@ -278,7 +279,7 @@ function home(){const k=K();let h=`<div class="top"><div><h1>${tier()==="pro"?"B
 function curves(){const gs=S.grades.filter(g=>g.sem===S.sem),n=gs.length;if(n<2)return "";
   const P=["#e5384f","#0f9d74","#d98100","#1e88e5","#c2189b","#7cb342","#8d6e63","#00acc1","#f4511e","#3949ab","#9c27b0","#546e7a"];
   const acc={},ser={},gen=[];
-  gs.forEach((g,i)=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=g.coef;o.T+=g.note*g.coef;(ser[g.subj]=ser[g.subj]||[]).push([i,o.T/o.W]);gen.push([i,mean(Object.values(acc).map(v=>v.T/v.W))])});
+  gs.forEach((g,i)=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g);(ser[g.subj]=ser[g.subj]||[]).push([i,o.T/o.W]);gen.push([i,mean(Object.values(acc).map(v=>v.T/v.W))])});
   const all={"Générale":gen,...ser},keys=Object.keys(all),C=k=>k==="Générale"?"var(--hero)":P[(keys.indexOf(k)-1)%P.length],vis=keys.filter(k=>!S.hide[k]);
   const w=300,H=170,vals=vis.flatMap(k=>all[k].map(p=>p[1])).concat(S.goal),mn=Math.max(0,Math.floor(Math.min(...vals)-1)),mx=Math.min(20,Math.ceil(Math.max(...vals)+1)),X=i=>28+i*(w-38)/(n-1),Y=v=>H-12-(v-mn)/(mx-mn)*(H-24);
   let svg=[mn,(mn+mx)/2,mx].map(t=>`<line x1="24" x2="${w}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--track)"/><text x="2" y="${Y(t)+3}" font-size="9" fill="var(--mute)">${f(t,0)}</text>`).join("");
@@ -373,6 +374,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
     save();ov.innerHTML=parcours();render();return}
   if(a==="open"){EDI=null;ov.innerHTML=sheet();cvUpd();return}
   if(a==="edt"){EDI=+v;ov.innerHTML=sheet();cvUpd();return}
+  if(a==="calc"){S.calc=v;save();render();return}
   if(a==="pick"){document.getElementById("i-s").value=v;document.querySelectorAll("#chips [data-a=pick]").forEach(c=>c.classList.toggle("on",c===b));return}
   if(a==="xsub"){const k=v.toLowerCase(),n=S.grades.filter(g=>String(g.subj||"").trim().toLowerCase()===k).length,er=document.getElementById("err");if(n){if(er)er.textContent="« "+v+" » est utilisée par "+n+" note"+(n>1?"s":"")+" de cette année : supprime-les ou change leur matière d’abord.";return}S.xh=[...(S.xh||[]),k];save();document.getElementById("chips").innerHTML=chipsH();const i=document.getElementById("i-s");if(i&&i.value.trim().toLowerCase()===k)i.value="";if(er)er.textContent="";return}
   if(a==="bar"){const hb=document.getElementById("i-b"),bc=document.getElementById("i-bc");b.parentNode.querySelectorAll(".chip").forEach(c=>{c.classList.toggle("on",c===b);c.setAttribute("aria-pressed",c===b)});if(v==="x"){bc.hidden=false;bc.focus();hb.value=bc.value||""}else{bc.hidden=true;hb.value=v}cvUpd();return}
@@ -395,7 +397,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
 const TP=["Débutant","Régulier","Appliqué","Assidu","Rigoureux","Stratège","Expert","Maître","Excellence","Major"],TT=["Recrue","Curieux","Studieux","Appliqué","Persévérant","Stratège","Expert","Champion","Maître","Légende"],AV=["","","","","","","","","",""];
 function lvlInfo(x){let L=1;while(x>=20*L*(L+1))L++;return{lvl:L,lo:20*(L-1)*L,hi:20*L*(L+1),title:(tier()==="pro"?TP:TT)[Math.min(L-1,TT.length-1)],av:tier()==="pro"?"":AV[Math.min(L-1,AV.length-1)]}}
 const goalOf=(e,s)=>(e.sg&&e.sg[s]!=null)?e.sg[s]:(e.goal||14);
-function semData(e,sem){const m={},gs=(e.grades||[]).filter(g=>g.sem===sem);gs.forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0,cW:0,cT:0};o.W+=g.coef;o.T+=g.note*g.coef;if(g.cl!=null){o.cW+=g.coef;o.cT+=g.cl*g.coef}});
+function semData(e,sem){const m={},gs=(e.grades||[]).filter(g=>g.sem===sem);gs.forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0,cW:0,cT:0};o.W+=wt(g);o.T+=g.note*wt(g);if(g.cl!=null){o.cW+=wt(g);o.cT+=g.cl*wt(g)}});
   const subs=Object.keys(m).map(s=>{const o=m[s];return{s,avg:o.T/o.W,cl:o.cW?o.cT/o.cW:null,goal:goalOf(e,s)}});
   return{gs,subs,gen:subs.length?mean(subs.map(x=>x.avg)):null,goal:e.goal||14}}
 function streakOf(e,sem){let c=0,b=0;(e.grades||[]).filter(g=>g.sem===sem).forEach(g=>{if(g.note>=goalOf(e,g.subj)){c++;b=Math.max(b,c)}else c=0});return b}
@@ -634,7 +636,7 @@ function bdgPage(){const B=badges(),n=B.filter(b=>b.on).length;
   <h2>Comment gagner des XP ?</h2><div class="card"><ul class="plan" style="margin:0"><li>+5 par note ajoutée</li><li>+15 si la note atteint ton objectif, ou +5 si elle est ≥ 10</li><li>+10 pour une note ≥ 16</li><li>+10 si tu fais mieux que ta note précédente dans la matière</li><li>Badges : +10 à +50 XP chacun, affichés sous la médaille</li><li>Missions : +20 à +50 XP, doublés si tu relèves la mission avant de l’accomplir. Les missions spéciales ne rapportent que si tu les relèves</li></ul></div>`}
 function rwdPage(){pack();const L=lvlInfo(totalXP()),e=curY(),R=RW(),cur=R.t==="gen"?semData(e,S.sem).gen:L.lvl,ok=cur!=null&&cur>=R.v,st=R.t==="gen"?0.5:1;
   return `<div class="top"><h1>Ma récompense</h1>${seg()}</div><div class="card"><p class="mute" style="margin:0">À choisir avec tes parents.</p><label for="rw-t">Ce que je veux gagner</label><input id="rw-t" data-t="rwtxt" maxlength="60" placeholder="Une sortie ciné, un jeu…" value="${esc(R.txt)}"><label>Je la débloque quand…</label><div><button class="chip ${R.t==="gen"?"on":""}" data-a="rwt" data-v="gen">ma moyenne atteint</button><button class="chip ${R.t==="lvl"?"on":""}" data-a="rwt" data-v="lvl">j’atteins le niveau</button></div><div class="row"><span class="mute">${R.t==="gen"?"Moyenne du "+PW()+" "+S.sem:"Niveau"}</span><div class="step l" role="group"><button data-a="rwv" data-v="${-st}" aria-label="Baisser">−</button><span>${R.t==="gen"?f(R.v):R.v}</span><button data-a="rwv" data-v="${st}" aria-label="Monter">+</button></div></div><div class="track" style="margin-top:14px"><div class="fill" style="width:${cur==null?0:Math.min(100,cur/R.v*100)}%;background:var(--${ok?"good":"hero"})"></div></div><p class="${ok?"good":"mute"}" style="margin:6px 0 0">${ok?"Débloquée ! Va la réclamer"+(R.txt?" : "+esc(R.txt):"")+".":cur==null?"Ajoute des notes pour suivre ta progression.":R.txt?"Plus que "+(R.t==="gen"?f(R.v-cur)+" pt":(R.v-cur)+" niveau(x)")+" pour : "+esc(R.txt):"Écris ta récompense pour démarrer."}</p></div>`}
-function setPage(){return `<div class="top"><h1>Réglages</h1></div><div class="card"><label for="s-n" style="margin-top:0">Ton prénom</label><input id="s-n" data-t="nm" maxlength="30" value="${esc(S.name||"")}" autocomplete="off"><div class="sub" style="margin-top:14px"><span class="mute">Classe</span><b>${esc(LN(S.lvl)||"–")}</b></div><div class="sub" style="margin-top:8px"><span class="mute">Année scolaire</span><b>${esc(curLabel())}</b></div></div><div class="card"><b>Découpage de l’année</b><p class="mute" style="margin:4px 0 10px">Selon ton école : 2 semestres ou 3 trimestres.</p><button class="chip ${NP()===2?"on":""}" data-a="per" data-v="2">2 semestres</button><button class="chip ${NP()===3?"on":""}" data-a="per" data-v="3">3 trimestres</button></div><button class="btn alt" style="text-align:left" data-a="par">Mon parcours</button><button class="btn alt" style="text-align:left" data-a="yrs">Mes années scolaires</button><button class="btn alt" style="text-align:left" data-a="imp">Importer depuis Pronote</button>`}
+function setPage(){return `<div class="top"><h1>Réglages</h1></div><div class="card"><label for="s-n" style="margin-top:0">Ton prénom</label><input id="s-n" data-t="nm" maxlength="30" value="${esc(S.name||"")}" autocomplete="off"><div class="sub" style="margin-top:14px"><span class="mute">Classe</span><b>${esc(LN(S.lvl)||"–")}</b></div><div class="sub" style="margin-top:8px"><span class="mute">Année scolaire</span><b>${esc(curLabel())}</b></div></div><div class="card"><b>Calcul des moyennes</b><p class="mute" style="margin:4px 0 8px;font-size:13.5px">Une matière avec des notes sur des barèmes différents (/6, /20…) : Pronote compte les points de chaque note, donc une note sur 20 pèse plus qu’une note sur 4. Choisis la méthode qui correspond à ton établissement.</p><div>${[["p","Comme Pronote"],["c","Chaque note ramenée sur 20"]].map(([v,l])=>`<button class="chip ${(S.calc==="c"?"c":"p")===v?"on":""}" data-a="calc" data-v="${v}" aria-pressed="${(S.calc==="c"?"c":"p")===v}">${l}</button>`).join("")}</div></div><div class="card"><b>Découpage de l’année</b><p class="mute" style="margin:4px 0 10px">Selon ton école : 2 semestres ou 3 trimestres.</p><button class="chip ${NP()===2?"on":""}" data-a="per" data-v="2">2 semestres</button><button class="chip ${NP()===3?"on":""}" data-a="per" data-v="3">3 trimestres</button></div><button class="btn alt" style="text-align:left" data-a="par">Mon parcours</button><button class="btn alt" style="text-align:left" data-a="yrs">Mes années scolaires</button><button class="btn alt" style="text-align:left" data-a="imp">Importer depuis Pronote</button>`}
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.t==="nm"){S.name=e.target.value.trim().slice(0,30);save();render()}});
 /* ---- pages liées aux pastilles par onglet ---- */
 function bdgPage(){const B=badges(),n=B.filter(b=>b.on).length;
