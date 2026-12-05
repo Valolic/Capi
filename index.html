@@ -631,7 +631,7 @@ const PIL={
  imp:["Importer depuis Pronote",'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'],
  par:["Mon parcours",'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'],
  yrs:["Mes années scolaires",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>']};
-const RT={home:[],subj:["sim"],rew:["bdg","rwd","xp"],stat:["cv"]};
+const RT={home:[],subj:[],rew:["bdg","rwd","xp"],stat:["cv"]};
 const railTab=()=>PILL.includes(S.tab)?(S.prev||"home"):S.tab;
 const railHtml=()=>(RT[railTab()]||[]).map(k=>{const [l,svg]=PIL[k],pg=PILL.includes(k);return `<button ${pg?`data-a="pg" data-v="${k}"`:`data-a="${k}"`} class="${S.tab===k?"on":""}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></button>`}).join("");
 const pagePre=()=>PILL.includes(S.tab)?`<button class="chip" data-a="back" style="margin:0 0 12px">‹ Retour</button>`:"";
