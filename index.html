@@ -908,12 +908,12 @@ const SH=()=>S.shop||(S.shop={own:[],eq:{},bonus:0,ch:0,dr:0,dd:0,dc:null});
 const SKN={th_ocean:["","#0b7285","#0b7285","#0b5e6e","#2dd4bf","#1d4ed8","#5fd3df","#0f8a9c"],th_foret:["foret","#0f766e","#0f766e","#0b5e58","#4ade80","#0e7490","#6ee7b7","#0f8a7e"],th_coucher:["coucher","#e0493f","#d6455a","#b83a3a","#ffb347","#b8338a","#ffa38f","#e65a4c"],th_violet:["violet","#5b3df5","#5b3df5","#4a30cc","#c4b5fd","#22d3ee","#b7a3ff","#7357ff"],th_rose:["rose","#db2777","#c81e6b","#b01d62","#fbcfe8","#7c3aed","#ff9bcb","#e8408c"],th_or:["or","#b45309","#a8480a","#8f3f08","#fde047","#9a3412","#fcd34d","#c8630f"],th_nuit:["nuit","#111a3a","#0e7490","#0a1128","#22d3ee","#a855f7","#67e8f9","#16224d"]};
 const meshG=(h,c1,c2,k)=>`radial-gradient(80% 110% at 0% 0%,${k?`color-mix(in srgb,${c1} 62%,#000)`:c1} 0,transparent 62%),radial-gradient(75% 100% at 100% 100%,${k?`color-mix(in srgb,${c2} 62%,#000)`:c2} 0,transparent 64%),${h}`;
 const ITEMS=[
- {id:"th_ocean",k:"th",n:"Océan",l:1,p:0},{id:"th_foret",k:"th",n:"Aurore",l:3,p:0},{id:"th_coucher",k:"th",n:"Pêche",l:6,p:0},{id:"th_violet",k:"th",n:"Cosmos",l:9,p:0},{id:"th_rose",k:"th",n:"Candy",l:12,p:0},{id:"th_or",k:"th",n:"Dune",l:16,p:0},{id:"th_nuit",k:"th",n:"Néon",l:20,p:0},
- {id:"lg_boussole",k:"lg",n:"Boussole",l:1,p:0},{id:"lg_etoile",k:"lg",n:"Étoile",l:1,p:30},{id:"lg_fusee",k:"lg",n:"Fusée",l:1,p:40},{id:"lg_livre",k:"lg",n:"Livre",l:1,p:40},{id:"lg_eclair",k:"lg",n:"Éclair",l:1,p:50},{id:"lg_couronne",k:"lg",n:"Couronne",l:10,p:80},
- {id:"ac_lun",k:"ac",n:"Lunettes de soleil",l:1,p:40},{id:"ac_noeud",k:"ac",n:"Nœud papillon",l:1,p:30},{id:"ac_echarpe",k:"ac",n:"Écharpe",l:1,p:40},{id:"ac_cape",k:"ac",n:"Cape de héros",l:5,p:70},
+ {id:"th_ocean",k:"th",n:"Océan",l:1,p:0},{id:"th_foret",k:"th",n:"Aurore",l:4,p:0},{id:"th_coucher",k:"th",n:"Pêche",l:9,p:0},{id:"th_violet",k:"th",n:"Cosmos",l:14,p:0},{id:"th_rose",k:"th",n:"Candy",l:18,p:0},{id:"th_or",k:"th",n:"Dune",l:22,p:0},{id:"th_nuit",k:"th",n:"Néon",l:26,p:0},
+ {id:"lg_boussole",k:"lg",n:"Boussole",l:1,p:0},{id:"lg_etoile",k:"lg",n:"Étoile",l:1,p:30},{id:"lg_fusee",k:"lg",n:"Fusée",l:1,p:40},{id:"lg_livre",k:"lg",n:"Livre",l:1,p:40},{id:"lg_eclair",k:"lg",n:"Éclair",l:1,p:50},{id:"lg_couronne",k:"lg",n:"Couronne",l:15,p:80},
+ {id:"ac_lun",k:"ac",n:"Lunettes de soleil",l:1,p:40},{id:"ac_noeud",k:"ac",n:"Nœud papillon",l:1,p:30},{id:"ac_echarpe",k:"ac",n:"Écharpe",l:1,p:40},{id:"ac_cape",k:"ac",n:"Cape de héros",l:8,p:70},
  {id:"bg_pts",k:"bg",n:"Points",l:1,p:30},{id:"bg_ray",k:"bg",n:"Rayures",l:1,p:40},{id:"bg_ast",k:"bg",n:"Étoiles",l:1,p:50},{id:"bg_grid",k:"bg",n:"Quadrillage",l:1,p:40},
- {id:"ti_expl",k:"ti",n:"Explorateur",l:2,p:0},{id:"ti_strat",k:"ti",n:"Stratège",l:5,p:0},{id:"ti_as",k:"ti",n:"As des notes",l:8,p:0},{id:"ti_bous",k:"ti",n:"Boussole vivante",l:12,p:0},{id:"ti_cap",k:"ti",n:"Capitaine de classe",l:16,p:0},
- {id:"ti_feu",k:"ti",n:"Cerveau en feu",l:1,p:25},{id:"ti_champ",k:"ti",n:"Champion",l:1,p:40},{id:"ti_leg",k:"ti",n:"Légende vivante",l:15,p:80}];
+ {id:"ti_expl",k:"ti",n:"Explorateur",l:3,p:0},{id:"ti_strat",k:"ti",n:"Stratège",l:6,p:0},{id:"ti_as",k:"ti",n:"As des notes",l:10,p:0},{id:"ti_bous",k:"ti",n:"Boussole vivante",l:14,p:0},{id:"ti_cap",k:"ti",n:"Capitaine de classe",l:18,p:0},
+ {id:"ti_feu",k:"ti",n:"Cerveau en feu",l:1,p:25},{id:"ti_champ",k:"ti",n:"Champion",l:1,p:40},{id:"ti_leg",k:"ti",n:"Légende vivante",l:22,p:80}];
 const ITM=id=>ITEMS.find(i=>i.id===id);
 const CATS=[["th","Thèmes"],["lg","Logos"],["ac","Mascotte"],["bg","Fonds"],["ti","Titres"]];
 let SHT="th",PEND=null;
@@ -921,8 +921,8 @@ function NC(){pack();return S.years.reduce((a,e)=>a+(e.grades||[]).length,0)}
 const GLV=()=>lvlInfo(totalXP()).lvl;
 const usable=(it,L)=>it.p===0?L>=it.l:SH().own.includes(it.id)&&L>=it.l;
 const spent=()=>SH().own.reduce((a,id)=>a+(ITM(id)?ITM(id).p:0),0);
-const coins=()=>Math.max(0,Math.floor(totalXP()/4)+SH().bonus-spent());
-const chestN=()=>Math.max(0,(GLV()-1)+Math.floor(NC()/15)+SH().dr-SH().ch);
+const coins=()=>Math.max(0,Math.floor(totalXP()/10)+SH().bonus-spent());
+const chestN=()=>Math.max(0,Math.floor((GLV()-1)/3)+Math.floor(NC()/50)+SH().dr-SH().ch);
 function acNow(){const s=SH(),id=s.eq.ac;return id&&s.own.includes(id)?id:''}
 function eqOf(k){const id=SH().eq[k];if(!id)return null;const it=ITM(id);if(!it)return null;if(it.p>0&&!SH().own.includes(id))return null;if(it.l>1&&it.l>GLV())return null;return it}
 const pearl=(s)=>`<svg class="pearl" width="${s||18}" height="${s||18}" viewBox="0 0 20 20" aria-hidden="true"><defs><radialGradient id="prl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfe6f0"/><stop offset="1" stop-color="#6fb0c6"/></radialGradient></defs><circle cx="10" cy="10" r="8.5" fill="url(#prl)" stroke="#4f93a9" stroke-width="1.4"/><ellipse cx="7" cy="6.6" rx="2.4" ry="1.5" fill="#fff" opacity=".9"/></svg>`;
@@ -963,7 +963,7 @@ function bdgPage(){const B=badges(),n=B.filter(b=>b.on).length,tile=b=>`<div cla
 function ttl(){const t=eqOf("ti");return t?`<span class="ttl">${esc(t.n)}</span>`:""}
 function shopTeaser(){const c=chestN();return `<button class="card shpt" data-a="pg" data-v="shop"><span class="shi">${pearl(30)}</span><span><b>Boutique & coffres</b><br><span class="mute">${coins()} perles${c?" · "+c+" coffre"+(c>1?"s":"")+" à ouvrir":""}</span></span><span class="chev">›</span></button>`}
 function tk(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-const DCH=[{t:1,r:15,l:"Ajoute 1 note"},{t:1,r:20,l:"Ajoute une note aujourd’hui"},{t:2,r:30,l:"Ajoute 2 notes"},{t:1,r:0,c:1,l:"Ajoute 1 note : un coffre à gagner"}];
+const DCH=[{t:1,r:8,l:"Ajoute 1 note"},{t:1,r:10,l:"Ajoute une note aujourd’hui"},{t:2,r:15,l:"Ajoute 2 notes"},{t:1,r:0,c:1,l:"Ajoute 1 note : un coffre à gagner"}];
 function dcCur(n0){const s=SH(),k=tk();if(!s.dc||s.dc.d!==k){const h=[...k].reduce((a,c)=>a+c.charCodeAt(0),0),d=DCH[h%DCH.length];s.dc={d:k,n0:n0!=null?n0:NC(),t:d.t,r:d.r,c:d.c||0,l:d.l,got:false};save()}return s.dc}
 function chestSvg(op){return `<svg class="chest ${op?"op":""}" viewBox="-24 -22 168 138" width="168" height="138" aria-hidden="true"><g class="lid"><path d="M18 52V40a42 28 0 0 1 84 0v12z" fill="#b8742a" stroke="#5a3410" stroke-width="4" stroke-linejoin="round"/><path d="M18 52h84" stroke="#5a3410" stroke-width="4"/></g><path d="M16 52h88v44a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="#d68a36" stroke="#5a3410" stroke-width="4" stroke-linejoin="round"/><path d="M16 66h88" stroke="#5a3410" stroke-width="3"/><rect x="53" y="56" width="14" height="18" rx="3" fill="#ffc531" stroke="#5a3410" stroke-width="3"/></svg>`}
 function gprev(it,L){if(it.k==="th"){const v=SKN[it.id];return `<span class="sw" style="background:${meshG(v[1],v[4],v[5],0)}"></span>`}
@@ -975,18 +975,18 @@ function shopPage(){pack();const X=totalXP(),L=lvlInfo(X).lvl,c=coins(),cn=chest
   else act=`<button class="chip buy" data-a="gmb" data-v="${it.id}" ${c<it.p?"disabled":""}>${pearl(14)} ${it.p}</button>`;
   return `<div class="itm ${eq?"eq":""} ${it.l>L?"lock":""}"><div class="ip">${gprev(it,L)}</div><b>${esc(it.n)}</b>${it.l>L&&it.p===0?`<small class="mute">dès le niveau ${it.l}</small>`:""}${act}</div>`}).join("");
  return `<div class="top"><h1>Boutique</h1></div>
- <div class="card wal"><div class="wl">${logo(46)}<span class="wm2">${mascot("happy",54,L)}</span></div><div class="wr"><b>${pearl(20)} ${c} perles</b><span class="mute">${chestN()?cn+" coffre"+(cn>1?"s":"")+" prêt"+(cn>1?"s":""):"Prochain coffre : niveau suivant ou 15 notes"}</span></div></div>
+ <div class="card wal"><div class="wl">${logo(46)}<span class="wm2">${mascot("happy",54,L)}</span></div><div class="wr"><b>${pearl(20)} ${c} perles</b><span class="mute">${chestN()?cn+" coffre"+(cn>1?"s":"")+" prêt"+(cn>1?"s":""):"Un coffre tous les 3 niveaux ou toutes les 50 notes"}</span></div></div>
  ${cn?`<button class="btn" data-a="gmc" style="margin:0 0 12px">Ouvrir un coffre (${cn})</button>`:""}
  <div class="card dch"><b>Défi du jour</b><p style="margin:4px 0 8px">${esc(dc.l)} · ${dc.c?"un coffre":dc.r+" perles"}</p><div class="track"><div class="fill" style="width:${Math.min(100,dn/dc.t*100)}%;background:var(--sun)"></div></div>${dc.got?`<p class="good" style="margin:6px 0 0">Relevé aujourd’hui, bravo !</p>`:ok?`<button class="btn" style="margin-top:8px" data-a="gmd">Réclamer</button>`:`<p class="mute" style="margin:6px 0 0;font-size:13.5px">${dn}/${dc.t} fait</p>`}</div>
  <div class="cats" role="tablist">${CATS.map(([k,l])=>`<button class="chip ${SHT===k?"on":""}" role="tab" aria-selected="${SHT===k}" data-a="gmt" data-v="${k}">${l}</button>`).join("")}</div>
- <div class="igrid">${items}</div><p class="mute" style="font-size:13px">Les thèmes et titres se débloquent en montant de niveau. Les perles (1 pour 4 XP, plus les coffres et défis) servent aux objets décoratifs.</p>`}
+ <div class="igrid">${items}</div><p class="mute" style="font-size:13px">Les thèmes et titres se débloquent en montant de niveau. Les perles (1 pour 10 XP, plus les coffres et défis) servent aux objets décoratifs.</p>`}
 function closeRw(){document.querySelectorAll(".rwo,.fl").forEach(x=>x.remove());if(PEND){const p=PEND;PEND=null;celebrate(p)}}
 const RM=()=>typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rwOverlay(html,cls){document.querySelectorAll(".rwo,.fl").forEach(x=>x.remove());const o=document.createElement("div");o.className="rwo "+(cls||"");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.dataset.a="gmx";o.innerHTML=`<div class="rbox"><div class="rays" aria-hidden="true"></div>${html}<button class="btn" data-a="gmx" style="margin:14px 0 0">Super !</button></div>`;document.body.appendChild(o);const b=o.querySelector("button");if(b)b.focus();return o}
 function floatXP(n){if(n<=0||RM())return;const f=document.createElement("div");f.className="fl";f.setAttribute("aria-hidden","true");f.textContent="+"+n+" XP";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
-function revealHtml(o){return o.t==="item"?`<div class="rvi">${gprev(o.it,GLV())}</div><h2>Nouvel objet !</h2><p><b>${esc(o.it.n)}</b> a rejoint ta collection.</p>`:`<div class="rvi">${pearl(64)}</div><h2>+${o.v} perles</h2><p>${o.v>=100?"Jackpot !":"Elles vont dans ta boutique."}</p>`}
+function revealHtml(o){return o.t==="item"?`<div class="rvi">${gprev(o.it,GLV())}</div><h2>Nouvel objet !</h2><p><b>${esc(o.it.n)}</b> a rejoint ta collection.</p>`:`<div class="rvi">${pearl(64)}</div><h2>+${o.v} perles</h2><p>${o.v>=50?"Jackpot !":"Elles vont dans ta boutique."}</p>`}
 function rollChest(){const s=SH(),L=GLV(),r=Math.random();s.ch++;const pool=ITEMS.filter(i=>i.p>0&&i.p<=60&&i.l<=L&&!s.own.includes(i.id));let o;
- if(r<.25&&pool.length){const it=pool[Math.floor(Math.random()*pool.length)];s.own.push(it.id);o={t:"item",it}}else{const v=r>.94?100:10+Math.floor(Math.random()*31);s.bonus+=v;o={t:"coins",v}}save();return o}
+ if(r<.12&&pool.length){const it=pool[Math.floor(Math.random()*pool.length)];s.own.push(it.id);o={t:"item",it}}else{const v=r>.97?50:5+Math.floor(Math.random()*16);s.bonus+=v;o={t:"coins",v}}save();return o}
 function openChest(){if(!chestN())return;const B0=snap(),o=rollChest(),ov=rwOverlay(`<div class="cw">${chestSvg(false)}</div><div class="rvl">${revealHtml(o)}</div>`,"chs");const ch=ov.querySelector(".chest"),rv=ov.querySelector(".rvl");
  PEND=B0;const go=()=>{ch.classList.add("op");rv.classList.add("on");if(typeof confetti==="function")confetti()};if(RM())go();else{ch.classList.add("shk");setTimeout(()=>{ch.classList.remove("shk");go()},1100)}render()}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-a^=gm]");if(!t)return;const a=t.dataset.a,v=t.dataset.v;e.stopPropagation();e.preventDefault();
@@ -998,7 +998,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(a==="gmd"){const d=dcCur();if(d.got||NC()-d.n0<d.t)return;const B0=snap();d.got=true;const s=SH();s.dd=(s.dd||0)+1;let o;if(d.c){s.dr++;o={t:"coins",v:0}}else{s.bonus+=d.r;o={t:"coins",v:d.r}}save();rwOverlay(d.c?`<div class="cw">${chestSvg(true)}</div><h2>Un coffre !</h2><p>Ton défi du jour t’offre un coffre.</p>`:`<div class="rvl on">${revealHtml(o)}</div>`,"chs");PEND=B0;confetti();render();return}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".rwo"))closeRw()});
 function celebrate(B0){const B1=snap(),lv=B1.lv>B0.lv,nb=badges().filter(b=>b.on&&!B0.ids.includes(b.id)),ms=doneMs().filter(m=>!(B0.ms||[]).some(x=>x.k===m.k)),dn=(B1.n||0)-(B0.n||0);
- if(dn>0)dcCur(B0.n);let drop=false;if(dn>0&&Math.random()<Math.min(.36,.12*dn)){SH().dr++;save();drop=true}
+ if(dn>0)dcCur(B0.n);let drop=false;if(dn>0&&Math.random()<Math.min(.15,.05*dn)){SH().dr++;save();drop=true}
  const dcn=SH().dc;const dcDone=dn>0&&dcn&&!dcn.got&&NC()-dcn.n0>=dcn.t&&NC()-dcn.n0-dn<dcn.t;
  floatXP((B1.x||0)-(B0.x||0));
  if(!lv&&!nb.length&&!ms.length&&!drop&&!dcDone)return;
