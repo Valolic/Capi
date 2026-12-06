@@ -993,7 +993,7 @@ function revealHtml(o){return o.t==="item"?`<div class="rvi">${gprev(o.it,GLV())
 function rollChest(){const s=SH(),L=GLV(),r=Math.random();s.ch++;const pool=ITEMS.filter(i=>i.p>0&&i.p<=60&&i.l<=L&&!s.own.includes(i.id));let o;
  if(r<.12&&pool.length){const it=pool[Math.floor(Math.random()*pool.length)];s.own.push(it.id);o={t:"item",it}}else{const v=r>.97?50:5+Math.floor(Math.random()*16);s.bonus+=v;o={t:"coins",v}}save();return o}
 function openChest(){if(!chestN())return;const B0=snap(),o=rollChest(),ov=rwOverlay(`<div class="cw">${chestSvg(false)}</div><div class="rvl">${revealHtml(o)}</div>`,"chs");const ch=ov.querySelector(".chest"),rv=ov.querySelector(".rvl");
- PEND=B0;const go=()=>{ch.classList.add("op");rv.classList.add("on");if(typeof confetti==="function")confetti()};if(RM())go();else{ch.classList.add("shk");setTimeout(()=>{ch.classList.remove("shk");go()},1100)}render()}
+ PEND=B0;const bt=ov.querySelector("button");ov.classList.add("wait");ov.removeAttribute("data-a");bt.disabled=true;bt.style.visibility="hidden";const go=()=>{ch.classList.add("op");rv.classList.add("on");setTimeout(()=>{ov.classList.remove("wait");ov.dataset.a="gmx";bt.disabled=false;bt.style.visibility="";bt.style.animation="fade .4s";bt.focus()},RM()?0:900);if(typeof confetti==="function")confetti()};if(RM())go();else{ch.classList.add("shk");setTimeout(()=>{ch.classList.remove("shk");go()},1100)}render()}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-a^=gm]");if(!t)return;const a=t.dataset.a,v=t.dataset.v;e.stopPropagation();e.preventDefault();
  if(a==="gmx"){closeRw();return}
  if(a==="gmt"){SHT=v;render();return}
@@ -1001,7 +1001,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(a==="gmb"){const it=ITM(v),L=GLV();if(!it||it.l>L||it.p>coins()||SH().own.includes(v))return;const B0=snap(),s=SH();s.own=s.own.concat([v]);s.eq=Object.assign({},s.eq,{[it.k]:v});save();render();toast(it.n+" acheté et équipé");celebrate(B0);return}
  if(a==="gmc"){openChest();return}
  if(a==="gmd"){const d=dcCur();if(d.got||NC()-d.n0<d.t)return;const B0=snap();d.got=true;const s=SH();s.dd=(s.dd||0)+1;let o;if(d.c){s.dr++;o={t:"coins",v:0}}else{s.bonus+=d.r;o={t:"coins",v:d.r}}save();rwOverlay(d.c?`<div class="cw">${chestSvg(true)}</div><h2>Un coffre !</h2><p>Ton défi du jour t’offre un coffre.</p>`:`<div class="rvl on">${revealHtml(o)}</div>`,"chs");PEND=B0;confetti();render();return}},true);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".rwo"))closeRw()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".rwo:not(.wait)"))closeRw()});
 function celebrate(B0){const B1=snap(),lv=B1.lv>B0.lv,nb=badges().filter(b=>b.on&&!B0.ids.includes(b.id)),ms=doneMs().filter(m=>!(B0.ms||[]).some(x=>x.k===m.k)),dn=(B1.n||0)-(B0.n||0);
  if(dn>0)dcCur(B0.n);let drop=false;if(dn>0&&Math.random()<Math.min(.15,.05*dn)){SH().dr++;save();drop=true}
  const dcn=SH().dc;const dcDone=dn>0&&dcn&&!dcn.got&&NC()-dcn.n0>=dcn.t&&NC()-dcn.n0-dn<dcn.t;
