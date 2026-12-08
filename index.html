@@ -216,7 +216,7 @@ function switchYear(id){pack();const e=S.years.find(x=>x.id===id);if(!e)return;O
 function addYear(d){pack();const c=curY(),label=shiftY(c.label,d);let e=S.years.find(x=>x.label===label);
   if(!e){const i=LV.indexOf(c.lvl);e={id:"y"+Date.now(),label,lvl:i<0?"":LV[Math.max(0,Math.min(LV.length-1,i+d))],fil:c.fil||"",ser:c.ser||"",spe:[...(c.spe||[])],opts:[...(c.opts||[])],goal:c.goal||14,grades:[],sg:{},sim:[]};S.years.push(e);S.years.sort((a,b)=>a.label<b.label?-1:1)}
   switchYear(e.id)}
-function yAvg(e,s){const m={};(e.grades||[]).filter(g=>g.sem===s).forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g)});return mean(Object.values(m).map(o=>o.T/o.W))}
+function yAvg(e,s){const m={};(e.grades||[]).filter(g=>g.sem===s).forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g)});return mean(Object.values(m).map(o=>Math.min(20,o.T/o.W)))}
 if(!S.years||!S.years.length){S.years=[{id:"y1",label:schoolYear()}];S.yid="y1"}
 function yearsBody(){return `${S.years.map(e=>`<div class="card yr" style="border-color:${e.id===S.yid?"var(--hero)":"var(--bd)"}"><button class="go" data-a="ysw" data-v="${esc(e.id)}"><div class="sub"><b>${esc(e.label)}</b><span class="mute">${e.lvl?"Classe de "+esc(LN(e.lvl)):"Classe non choisie"}${e.id===S.yid?" · affichée":""}</span></div><div class="mute">${PLIST().map(n=>PC()+n+" : "+f(yAvg(e,n))).join(" · ")} · ${(e.grades||[]).length} notes</div></button>${S.years.length>1?`<button class="rm" data-a="yq" data-v="${esc(e.id)}">Supprimer cette année</button>`:""}</div>`).join("")}<button class="btn" data-a="ynew" data-v="1">Passer à l’année suivante</button><button class="btn alt" data-a="ynew" data-v="-1">Ajouter une année passée</button>`}
 function yearsSheet(){pack();return `<div class="ov" data-a="close"><div class="sheet" role="dialog" aria-label="Mes années"><h1 style="font-size:20px">Mes années scolaires</h1><p class="mute">Chaque année garde ses notes, ses objectifs et son parcours. Touche une année pour la consulter.</p>${yearsBody()}<button class="btn alt" data-a="close">Fermer</button></div></div>`}
@@ -257,9 +257,9 @@ function stats(sem,extra){const m={};const GR=S.grades.concat(extra||[]);
     o.W+=wt(g);o.T+=g.note*wt(g);o.gs.push(g);
     if(g.cl!=null){o.cW+=wt(g);o.cT+=g.cl*wt(g)}
     if(g.mn!=null&&g.mx!=null&&g.mx>g.mn)o.pos.push((g.note-g.mn)/(g.mx-g.mn))});
-  return Object.values(m).map(o=>({...o,avg:o.T/o.W,cl:o.cW?o.cT/o.cW:null,goal:S.sg[o.subj]!=null?S.sg[o.subj]:S.goal}));}
+  return Object.values(m).map(o=>({...o,avg:Math.min(20,o.T/o.W),cl:o.cW?o.cT/o.cW:null,goal:S.sg[o.subj]!=null?S.sg[o.subj]:S.goal}));}
 function series(sem){const acc={},out=[];
-  chrono(S.grades.filter(g=>sem===0||g.sem===sem)).forEach(g=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g);out.push(mean(Object.values(acc).map(v=>v.T/v.W)))});return out}
+  chrono(S.grades.filter(g=>sem===0||g.sem===sem)).forEach(g=>{const o=acc[g.subj]=acc[g.subj]||{W:0,T:0};o.W+=wt(g);o.T+=g.note*wt(g);out.push(mean(Object.values(acc).map(v=>Math.min(20,v.T/v.W))))});return out}
 function plan(o){const T=o.goal,L=[],need=n=>(T*(o.W+n)-o.T)/n;
   if(o.avg>=T)L.push(`Objectif atteint. Tu peux avoir ${f(Math.max(0,need(1)))}/20 au prochain contrôle (coef 1) sans repasser sous ${f(T)}.`);
   else{const x=need(1);
@@ -444,7 +444,7 @@ const TP=["Débutant","Régulier","Appliqué","Assidu","Rigoureux","Stratège","
 function lvlInfo(x){let L=1;while(x>=20*L*(L+1))L++;return{lvl:L,lo:20*(L-1)*L,hi:20*L*(L+1),title:(tier()==="pro"?TP:TT)[Math.min(L-1,TT.length-1)],av:tier()==="pro"?"":AV[Math.min(L-1,AV.length-1)]}}
 const goalOf=(e,s)=>(e.sg&&e.sg[s]!=null)?e.sg[s]:(e.goal||14);
 function semData(e,sem){const m={},gs=(e.grades||[]).filter(g=>g.sem===sem);gs.forEach(g=>{const o=m[g.subj]=m[g.subj]||{W:0,T:0,cW:0,cT:0};o.W+=wt(g);o.T+=g.note*wt(g);if(g.cl!=null){o.cW+=wt(g);o.cT+=g.cl*wt(g)}});
-  const subs=Object.keys(m).map(s=>{const o=m[s];return{s,avg:o.T/o.W,cl:o.cW?o.cT/o.cW:null,goal:goalOf(e,s)}});
+  const subs=Object.keys(m).map(s=>{const o=m[s];return{s,avg:Math.min(20,o.T/o.W),cl:o.cW?o.cT/o.cW:null,goal:goalOf(e,s)}});
   return{gs,subs,gen:subs.length?mean(subs.map(x=>x.avg)):null,goal:e.goal||14}}
 function streakOf(e,sem){let c=0,b=0;(e.grades||[]).filter(g=>g.sem===sem).forEach(g=>{if(g.note>=goalOf(e,g.subj)){c++;b=Math.max(b,c)}else c=0});return b}
 function noteXP(e,sem){let x=0;const prev={};(e.grades||[]).filter(g=>g.sem===sem).forEach(g=>{x+=5;if(g.note>=goalOf(e,g.subj))x+=15;else if(g.note>=10)x+=5;if(g.note>=16)x+=10;if(prev[g.subj]!=null&&g.note>prev[g.subj])x+=10;prev[g.subj]=g.note});return x}
@@ -626,7 +626,7 @@ function impSheet(){const r=IMP.rows;let h=`<div class="ov" data-a="close"><div 
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
   if(d.t==="impfile"){IMP.files=[...t.files].slice(0,IMP.max||4);IMP.err="";impRender();return}
   if(d.r!=null&&d.f&&IMP.rows){const r=IMP.rows[+d.r];if(!r)return;if(d.f==="on")r.on=t.checked;else if(d.f==="subj")r.subj=t.value;else if(d.f==="sem")r.sem=+t.value;else if(d.f==="note"){r.note=num(t.value);r.sur=null;r.raw=null;impRender();impCount()}else if(d.f==="d"){r.d=t.value;const sm=semFromMonth(+t.value.slice(5,7));if(sm&&sm<=NP())r.sem=sm;impRender()}else r[d.f]=num(t.value);impCount()}});
-function cvUpd(){const p=document.getElementById("cv");if(!p)return;const n=num(document.getElementById("i-n").value),b=num(document.getElementById("i-b").value);p.className="mute";if(n==null||!b||b<=0){p.textContent="";return}if(n<0||n>b){p.className="bad";p.textContent="La note ne peut pas dépasser "+nf(b)+".";return}p.textContent=b===20?"":"= "+nf(n*20/b)+" / 20 dans l’appli"}
+function cvUpd(){const p=document.getElementById("cv");if(!p)return;const n=num(document.getElementById("i-n").value),b=num(document.getElementById("i-b").value);p.className="mute";if(n==null||!b||b<=0){p.textContent="";return}if(n<0||n>b*1.5){p.className="bad";p.textContent="La note ne peut pas dépasser "+nf(b*1.5)+" (points bonus compris).";return}if(n>b){p.textContent="Points bonus acceptés"+(b===20?"":" (= "+nf(n*20/b)+" / 20)")+". Les moyennes restent plafonnées à 20.";return}p.textContent=b===20?"":"= "+nf(n*20/b)+" / 20 dans l’appli"}
 document.addEventListener("input",e=>{const d=e.target.dataset||{};if(d.i==="bc")document.getElementById("i-b").value=e.target.value;if(d.i==="bc"||d.i==="cv")cvUpd()});
 function tier(){return"brand"}
 /* ---- écrans simplifiés ---- */
